@@ -16,6 +16,7 @@
                     <thead class="thead-light">
                         <tr>
                             <th>Name</th>
+                            <th>Username</th>
                             <th>Email</th>
                             <th>Phone</th>
                             <th>Role</th>
@@ -29,6 +30,9 @@
                                 <tr>
                                     <td>
                                         <span class="text-sm"><?= $user['name'] ?></span>
+                                    </td>
+                                    <td>
+                                        <span class="text-sm font-weight-bold"><?= $user['username'] ?></span>
                                     </td>
                                     <td>
                                         <span class="text-sm"><?= $user['email'] ?></span>

@@ -11,7 +11,7 @@ class User extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['name', 'email', 'phone', 'role', 'password', 'created_at'];
+    protected $allowedFields = ['name', 'username', 'email', 'phone', 'role', 'password', 'reset_token', 'reset_token_expiry', 'created_at'];
 
     protected bool $allowEmptyInserts = false;
 
@@ -25,7 +25,8 @@ class User extends Model
     // Validation
     protected $validationRules = [
         'name' => 'required|string|max_length[150]',
-        'email' => 'required|valid_email|max_length[150]|is_unique[users.email,user_id,{user_id}]',
+        'username' => 'required|string|max_length[100]|is_unique[users.username]',
+        'email' => 'required|valid_email|max_length[150]|is_unique[users.email]',
         'phone' => 'permit_empty|string|max_length[50]',
         'role' => 'required|in_list[admin,manager,staff]',
         'password' => 'required|string|min_length[6]',
@@ -33,6 +34,7 @@ class User extends Model
 
     protected $validationRulesUpdate = [
         'name' => 'required|string|max_length[150]',
+        'username' => 'required|string|max_length[100]|is_unique[users.username,user_id,{user_id}]',
         'email' => 'required|valid_email|max_length[150]|is_unique[users.email,user_id,{user_id}]',
         'phone' => 'permit_empty|string|max_length[50]',
         'role' => 'required|in_list[admin,manager,staff]',
@@ -72,5 +74,51 @@ class User extends Model
     public function verifyPassword(string $password, string $hash): bool
     {
         return password_verify($password, $hash);
+    }
+
+    /**
+     * Find user by username
+     */
+    public function findByUsername(string $username)
+    {
+        return $this->where('username', $username)->first();
+    }
+
+    /**
+     * Generate password reset token
+     */
+    public function generateResetToken(int $userId): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $expiry = date('Y-m-d H:i:s', strtotime('+2 hours'));
+        
+        $this->update($userId, [
+            'reset_token' => $token,
+            'reset_token_expiry' => $expiry,
+        ]);
+        
+        return $token;
+    }
+
+    /**
+     * Verify reset token
+     */
+    public function verifyResetToken(string $token): ?array
+    {
+        $user = $this->where('reset_token', $token)
+                     ->where('reset_token_expiry >', date('Y-m-d H:i:s'))
+                     ->first();
+        return $user;
+    }
+
+    /**
+     * Clear reset token after password change
+     */
+    public function clearResetToken(int $userId)
+    {
+        return $this->update($userId, [
+            'reset_token' => null,
+            'reset_token_expiry' => null,
+        ]);
     }
 }

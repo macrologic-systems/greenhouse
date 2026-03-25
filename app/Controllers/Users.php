@@ -40,6 +40,7 @@ class Users extends BaseController
     {
         $formData = [
             'name' => $this->request->getPost('name'),
+            'username' => $this->request->getPost('username'),
             'email' => $this->request->getPost('email'),
             'phone' => $this->request->getPost('phone'),
             'role' => $this->request->getPost('role'),
@@ -79,6 +80,7 @@ class Users extends BaseController
 
         $formData = [
             'name' => $this->request->getPost('name'),
+            'username' => $this->request->getPost('username'),
             'email' => $this->request->getPost('email'),
             'phone' => $this->request->getPost('phone'),
             'role' => $this->request->getPost('role'),

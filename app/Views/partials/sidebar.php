@@ -75,16 +75,34 @@
             </li>
         </ul>
     </div>
-    <div class="sidenav-footer mx-3 ">
-        <div class="card card-plain shadow-none" id="sidenavCard">
-            <img class="w-50 mx-auto" src="<?= base_url('assets/img/illustrations/icon-documentation.svg') ?>" alt="sidebar_illustration">
-            <div class="card-body text-center p-3 w-100 pt-0">
-                <div class="docs-info">
-                    <h6 class="mb-0">Need help?</h6>
-                    <p class="text-xs font-weight-bold mb-0">Check our documentation</p>
+    <div class="sidenav-footer mx-3">
+        <?php if (session('isLoggedIn')): ?>
+        <div class="nav-item mb-2">
+            <a class="nav-link" href="<?= route_to('users.edit', session('user_id')) ?>">
+                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                    <i class="ni ni-single-02 text-dark text-sm opacity-10"></i>
                 </div>
-            </div>
+                <span class="nav-link-text ms-1">Profile</span>
+            </a>
         </div>
-        <a href="#" class="btn btn-dark btn-sm w-100 mb-3">Documentation</a>
+        <div class="nav-item mb-2">
+            <a class="nav-link" href="#support-modal" data-bs-toggle="modal">
+                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                    <i class="ni ni-headphones text-dark text-sm opacity-10"></i>
+                </div>
+                <span class="nav-link-text ms-1">Support</span>
+            </a>
+        </div>
+        <div class="nav-item mb-3">
+            <a class="nav-link text-danger" href="<?= route_to('auth.logout') ?>">
+                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                    <i class="ni ni-user-run text-danger text-sm opacity-10"></i>
+                </div>
+                <span class="nav-link-text ms-1">Logout</span>
+            </a>
+        </div>
+        <hr class="horizontal dark my-2">
+        <?php endif; ?>
+       
     </div>
 </aside>

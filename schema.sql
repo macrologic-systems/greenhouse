@@ -1,10 +1,13 @@
 CREATE TABLE users (
     user_id        BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name           VARCHAR(150) NOT NULL,
+    username       VARCHAR(100) NOT NULL UNIQUE,
     email          VARCHAR(150) NOT NULL UNIQUE,
     phone          VARCHAR(50),
     role           ENUM('admin','manager','staff') NOT NULL DEFAULT 'staff',
     password       VARCHAR(255) NOT NULL,
+    reset_token    VARCHAR(255),
+    reset_token_expiry DATETIME,
     created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 

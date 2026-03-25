@@ -29,6 +29,22 @@
                         <?php endif; ?>
                     </div>
 
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control <?= isset($errors) && isset($errors['username']) ? 'is-invalid' : '' ?>" 
+                            id="username" 
+                            name="username" 
+                            value="<?= old('username', $user['username']) ?>"
+                            required
+                        >
+                        <?php if (isset($errors) && isset($errors['username'])): ?>
+                            <div class="invalid-feedback d-block"><?= $errors['username'] ?></div>
+                        <?php endif; ?>
+                    </div>
+
                     <!-- Email -->
                     <div class="mb-3">
                         <label for="email" class="form-label">Email <span class="text-danger">*</span></label>

@@ -12,6 +12,7 @@ class GreenhouseSeeder extends Seeder
         $userData = [
             [
                 'name' => 'John Manager',
+                'username' => 'john_manager',
                 'email' => 'john@greenhouse.com',
                 'phone' => '555-0101',
                 'role' => 'manager',
@@ -20,6 +21,7 @@ class GreenhouseSeeder extends Seeder
             ],
             [
                 'name' => 'Sarah Admin',
+                'username' => 'sarah_admin',
                 'email' => 'sarah@greenhouse.com',
                 'phone' => '555-0102',
                 'role' => 'admin',
@@ -28,6 +30,7 @@ class GreenhouseSeeder extends Seeder
             ],
             [
                 'name' => 'Mike Staff',
+                'username' => 'mike_staff',
                 'email' => 'mike@greenhouse.com',
                 'phone' => '555-0103',
                 'role' => 'staff',
@@ -36,6 +39,7 @@ class GreenhouseSeeder extends Seeder
             ],
             [
                 'name' => 'Emma Staff',
+                'username' => 'emma_staff',
                 'email' => 'emma@greenhouse.com',
                 'phone' => '555-0104',
                 'role' => 'staff',
