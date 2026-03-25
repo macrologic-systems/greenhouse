@@ -18,6 +18,34 @@ class InventoryItem extends Model
     // Dates
     protected $useTimestamps = false;
 
+    // Dashboard metrics
+    public function getTotalCount()
+    {
+        return $this->countAll();
+    }
+
+    public function getLowStockCount()
+    {
+        return $this->where('current_stock <=', 'reorder_level', false)
+            ->countAllResults();
+    }
+
+    public function getLowStockItems()
+    {
+        return $this->where('current_stock <=', 'reorder_level', false)
+            ->orderBy('current_stock', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getTotalStockValue()
+    {
+        $result = $this->selectSum('current_stock')
+            ->get()
+            ->getRowArray();
+        return $result['current_stock'] ?? 0;
+    }
+
     // Validation
     protected $validationRules = [
         'item_name' => 'required|string|max_length[150]',

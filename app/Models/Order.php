@@ -66,4 +66,36 @@ class Order extends Model
                     ->asArray()
                     ->findAll();
     }
+
+    /**
+     * Dashboard metrics
+     */
+    public function getTotalCount()
+    {
+        return $this->countAll();
+    }
+
+    public function getPendingCount()
+    {
+        return $this->where('status', 'pending')->countAllResults();
+    }
+
+    public function getRecentOrders($limit = 10)
+    {
+        return $this->select('orders.*, customers.name as customer_name')
+            ->join('customers', 'customers.customer_id = orders.customer_id')
+            ->orderBy('orders.order_date', 'DESC')
+            ->limit($limit)
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getTotalSales()
+    {
+        $result = $this->selectSum('total_amount')
+            ->where('status !=', 'cancelled')
+            ->get()
+            ->getRowArray();
+        return $result['total_amount'] ?? 0;
+    }
 }

@@ -18,6 +18,20 @@ class Greenhouse extends Model
     // Dates
     protected $useTimestamps = false;
 
+    // Dashboard metrics
+    public function getTotalCount()
+    {
+        return $this->countAll();
+    }
+
+    public function getWithManager()
+    {
+        return $this->select('greenhouses.*, users.name as manager_name')
+            ->join('users', 'users.user_id = greenhouses.manager_id', 'left')
+            ->get()
+            ->getResultArray();
+    }
+
     // Validation
     protected $validationRules = [
         'name' => 'required|string|max_length[150]',

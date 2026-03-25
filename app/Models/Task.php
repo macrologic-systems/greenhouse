@@ -84,4 +84,33 @@ class Task extends Model
                     ->asArray()
                     ->findAll();
     }
+
+    /**
+     * Dashboard metrics
+     */
+    public function getTotalCount()
+    {
+        return $this->countAll();
+    }
+
+    public function getPendingCount()
+    {
+        return $this->where('status', 'pending')->countAllResults();
+    }
+
+    public function getInProgressCount()
+    {
+        return $this->where('status', 'in_progress')->countAllResults();
+    }
+
+    public function getRecentTasks($limit = 10)
+    {
+        return $this->select('tasks.*, users.name as assigned_name, greenhouses.name as greenhouse_name')
+            ->join('users', 'users.user_id = tasks.assigned_to', 'left')
+            ->join('greenhouses', 'greenhouses.greenhouse_id = tasks.greenhouse_id', 'left')
+            ->orderBy('tasks.created_at', 'DESC')
+            ->limit($limit)
+            ->get()
+            ->getResultArray();
+    }
 }
