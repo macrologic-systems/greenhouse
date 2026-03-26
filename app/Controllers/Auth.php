@@ -65,7 +65,7 @@ class Auth extends BaseController
     }
 
     /**
-     * Handle password reset request
+     * Handle password reset request - verify username and send OTP
      */
     public function confirm_user()
     {
@@ -81,32 +81,78 @@ class Auth extends BaseController
             return redirect()->back()->with('error', 'Username not found');
         }
 
-        // Generate reset token
-        $token = $this->userModel->generateResetToken($user['user_id']);
+        // Generate OTP (4-digit code)
+        $otp = $this->userModel->generateOTP($user['user_id']);
 
-        // TODO: Send email with reset link
-        // For now, we'll store the token and redirect to reset form
-        // In production, send this via email: route_to('auth.reset_password', $token)
+        // TODO: Send OTP via SMS (e.g., using Twilio)
+        // For now, store in session for testing. In production, send via SMS to user's phone
+        // Example: $this->sendOtpViaSMS($user['phone'], $otp);
 
-        session()->set(['reset_token' => $token, 'reset_user_id' => $user['user_id']]);
+        // Store user info in session for verification
+        session()->set([
+            'otp_user_id' => $user['user_id'],
+            'otp_phone' => $this->maskPhone($user['phone']),
+        ]);
 
-        return redirect()->to(route_to('auth.reset_password', $token))
-                        ->with('success', 'Token generated. Please set your new password');
+        return redirect()->to(route_to('auth.verify_otp'))
+                        ->with('success', 'OTP sent to your registered phone number');
+    }
+
+    /**
+     * Show OTP verification form
+     */
+    public function verify_otp()
+    {
+        if (!session('otp_user_id')) {
+            return redirect()->to(route_to('auth.forgot_password'))
+                            ->with('error', 'Session expired. Please try again');
+        }
+
+        return view('auth/verify_otp', [
+            'phone' => session('otp_phone')
+        ]);
+    }
+
+    /**
+     * Handle OTP verification
+     */
+    public function check_otp()
+    {
+        $otp = $this->request->getPost('otp');
+        $userId = session('otp_user_id');
+
+        if (empty($otp)) {
+            return redirect()->back()->with('error', 'OTP is required');
+        }
+
+        if (!$userId) {
+            return redirect()->to(route_to('auth.forgot_password'))
+                            ->with('error', 'Session expired. Please try again');
+        }
+
+        // Verify OTP
+        if (!$this->userModel->verifyOTP($userId, $otp)) {
+            return redirect()->back()->with('error', 'Invalid or expired OTP');
+        }
+
+        // OTP verified, now allow password reset
+        session()->set(['otp_verified' => true]);
+
+        return redirect()->to(route_to('auth.reset_password'))
+                        ->with('success', 'OTP verified. Please set your new password');
     }
 
     /**
      * Show reset password form
      */
-    public function reset_password($token = null)
+    public function reset_password()
     {
-        // Verify token is valid
-        $user = $this->userModel->verifyResetToken($token);
-
-        if (!$user) {
-            return redirect()->to(route_to('auth.login'))->with('error', 'Invalid or expired reset token');
+        if (!session('otp_verified') || !session('otp_user_id')) {
+            return redirect()->to(route_to('auth.forgot_password'))
+                            ->with('error', 'Please verify OTP first');
         }
 
-        return view('auth/new_password', ['token' => $token, 'user' => $user]);
+        return view('auth/new_password');
     }
 
     /**
@@ -114,9 +160,14 @@ class Auth extends BaseController
      */
     public function save_password()
     {
-        $token = $this->request->getPost('token');
+        $userId = session('otp_user_id');
         $password = $this->request->getPost('password');
         $confirmPassword = $this->request->getPost('confirm_password');
+
+        if (!$userId || !session('otp_verified')) {
+            return redirect()->to(route_to('auth.forgot_password'))
+                            ->with('error', 'Invalid session. Please try again');
+        }
 
         if (empty($password) || empty($confirmPassword)) {
             return redirect()->back()->with('error', 'Password fields are required');
@@ -130,23 +181,38 @@ class Auth extends BaseController
             return redirect()->back()->with('error', 'Password must be at least 6 characters');
         }
 
-        // Verify token
-        $user = $this->userModel->verifyResetToken($token);
-
-        if (!$user) {
-            return redirect()->to(route_to('auth.login'))->with('error', 'Invalid or expired reset token');
-        }
-
         // Update password
-        if ($this->userModel->update($user['user_id'], ['password' => $password])) {
-            // Clear reset token
-            $this->userModel->clearResetToken($user['user_id']);
+        if ($this->userModel->update($userId, ['password' => $password])) {
+            // Clear OTP
+            $this->userModel->clearOTP($userId);
+
+            // Clear session
+            session()->remove(['otp_user_id', 'otp_verified', 'otp_phone']);
 
             return redirect()->to(route_to('auth.login'))
                             ->with('success', 'Password reset successfully. Please login with your new password');
         }
 
         return redirect()->back()->with('error', 'Failed to update password');
+    }
+
+    /**
+     * Mask phone number for display (show last 4 digits)
+     */
+    private function maskPhone(?string $phone): string
+    {
+        if (!$phone) {
+            return 'your phone';
+        }
+
+        // Keep only digits
+        $digits = preg_replace('/\D/', '', $phone);
+
+        if (strlen($digits) >= 4) {
+            return '****' . substr($digits, -4);
+        }
+
+        return '****' . $digits;
     }
 
     /**

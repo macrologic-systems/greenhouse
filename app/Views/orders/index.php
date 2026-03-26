@@ -38,7 +38,7 @@
                     <?php foreach ($orders as $order): ?>
                         <tr>
                             <td>
-                                <p class="text-sm font-weight-bold mb-0">#<?= $order['id'] ?></p>
+                                <p class="text-sm font-weight-bold mb-0">#<?= $order['order_id'] ?></p>
                             </td>
                             <td>
                                 <p class="text-sm text-secondary mb-0"><?= esc($order['customer_id']) ?></p>
@@ -49,21 +49,21 @@
                             <td>
                                 <?php 
                                     $badgeClass = match($order['status']) {
-                                        'pending' => 'bg-warning',
-                                        'paid' => 'bg-success',
-                                        'cancelled' => 'bg-danger',
-                                        'completed' => 'bg-info',
-                                        default => 'bg-secondary'
+                                        'pending' => 'bg-gradient-warning',
+                                        'paid' => 'bg-gradient-success',
+                                        'cancelled' => 'bg-gradient-danger',
+                                        'completed' => 'bg-gradient-info',
+                                        default => 'bg-gradient-secondary'
                                     };
                                 ?>
-                                <span class="badge <?= $badgeClass ?>"><?= ucfirst($order['status']) ?></span>
+                                <span class="badge badge-sm <?= $badgeClass ?>"><?= ucfirst($order['status']) ?></span>
                             </td>
                             <td>
-                                <p class="text-sm text-secondary mb-0"><?= $order['created_at'] ? date('M d, Y', strtotime($order['created_at'])) : '-' ?></p>
+                                <p class="text-sm text-secondary mb-0"><?= $order['order_date'] ? date('M d, Y', strtotime($order['order_date'])) : '-' ?></p>
                             </td>
                             <td>
-                                <a href="<?= route_to('orders.edit', $order['id']) ?>" class="btn btn-sm btn-info">Edit</a>
-                                <form action="<?= route_to('orders.delete', $order['id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                <a href="<?= route_to('orders.edit', $order['order_id']) ?>" class="btn btn-sm btn-info">Edit</a>
+                                <form action="<?= route_to('orders.delete', $order['order_id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="_method" value="DELETE">
                                     <button type="submit" class="btn btn-sm btn-danger">Delete</button>

@@ -12,13 +12,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
 
         .login-card {
             border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
+            max-width: 450px;
             width: 100%;
         }
 
@@ -50,6 +49,14 @@
             margin-bottom: 25px;
         }
 
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
         .form-control {
             height: 45px;
             border: 1px solid #ddd;
@@ -62,6 +69,7 @@
         .form-control:focus {
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
         }
 
         .btn-submit {
@@ -98,34 +106,58 @@
         }
 
         .alert {
+            padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
+            font-size: 14px;
+            border-left: 4px solid;
         }
 
-        .info-text {
-            color: #666;
-            font-size: 13px;
-            margin-bottom: 20px;
-            text-align: center;
+        .alert-danger {
+            background: #fee;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #efe;
+            border-color: #28a745;
+            color: #155724;
         }
 
         .password-requirements {
-            background: #f8f9fa;
-            border-left: 3px solid #667eea;
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
             padding: 15px;
-            border-radius: 5px;
-            margin-top: 15px;
-            font-size: 12px;
-            color: #666;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .password-requirements strong {
+            display: block;
+            color: #667eea;
+            margin-bottom: 10px;
         }
 
         .password-requirements ul {
-            margin: 10px 0 0 0;
+            margin: 0;
             padding-left: 20px;
         }
 
         .password-requirements li {
-            margin: 5px 0;
+            margin: 6px 0;
+        }
+
+        .info-banner {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #1565c0;
         }
     </style>
 </head>
@@ -134,87 +166,76 @@
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <h2>Set New Password</h2>
-                <p>Greenhouse Management System</p>
+                <h2><i class="ni ni-lock-thick me-2"></i>Set New Password</h2>
+                <p>Create a strong password for your account</p>
             </div>
 
             <div class="login-body">
-                <!-- Display Error Message -->
-                <?php if (session()->getFlashdata('error')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <i class="ni ni-fat-remove"></i>
-                        <?= session()->getFlashdata('error') ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <?php if (session()->has('error')): ?>
+                    <div class="alert alert-danger">
+                        <i class="ni ni-fat-remove me-2"></i><?= session('error') ?>
                     </div>
                 <?php endif; ?>
 
-                <!-- Display Success Message -->
-                <?php if (session()->getFlashdata('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="ni ni-check-bold"></i>
-                        <?= session()->getFlashdata('success') ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <?php if (session()->has('success')): ?>
+                    <div class="alert alert-success">
+                        <i class="ni ni-check-bold me-2"></i><?= session('success') ?>
                     </div>
                 <?php endif; ?>
 
-                <p class="info-text">
-                    User: <strong><?= isset($user) ? $user['username'] : 'Unknown' ?></strong>
-                </p>
+                <div class="info-banner">
+                    <i class="ni ni-check-bold me-2"></i>OTP verified successfully. Please set your new password.
+                </div>
 
-                <!-- New Password Form -->
-                <form method="post" action="<?= route_to('auth.save_password') ?>" novalidate>
+                <form method="POST" action="<?= route_to('auth.save_password') ?>" novalidate>
                     <?= csrf_field() ?>
-                    <input type="hidden" name="token" value="<?= $token ?>">
 
                     <div class="form-group">
-                        <label for="password" class="form-label">New Password</label>
-                        <input
-                            type="password"
-                            class="form-control"
-                            id="password"
-                            name="password"
+                        <label class="form-label">New Password</label>
+                        <input 
+                            type="password" 
+                            name="password" 
+                            class="form-control" 
                             placeholder="Enter new password"
-                            required
+                            required 
                             autofocus
                         >
                     </div>
 
                     <div class="form-group">
-                        <label for="confirm_password" class="form-label">Confirm Password</label>
-                        <input
-                            type="password"
-                            class="form-control"
-                            id="confirm_password"
-                            name="confirm_password"
+                        <label class="form-label">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            name="confirm_password" 
+                            class="form-control" 
                             placeholder="Confirm new password"
                             required
                         >
                     </div>
 
                     <button type="submit" class="btn-submit">
-                        <i class="ni ni-check-bold"></i> Set Password
+                        <i class="ni ni-check-bold me-2"></i>Set Password
                     </button>
-
-                    <div class="password-requirements">
-                        <strong>Password Requirements:</strong>
-                        <ul>
-                            <li>Minimum 6 characters</li>
-                            <li>Use a mix of uppercase and lowercase letters</li>
-                            <li>Include numbers for better security</li>
-                        </ul>
-                    </div>
                 </form>
+
+                <div class="password-requirements">
+                    <strong><i class="ni ni-shield-check me-2"></i>Password Requirements:</strong>
+                    <ul>
+                        <li><i class="ni ni-check-bold me-1"></i>Minimum 6 characters</li>
+                        <li><i class="ni ni-check-bold me-1"></i>Use uppercase letters (A-Z)</li>
+                        <li><i class="ni ni-check-bold me-1"></i>Use lowercase letters (a-z)</li>
+                        <li><i class="ni ni-check-bold me-1"></i>Include numbers (0-9)</li>
+                    </ul>
+                </div>
 
                 <div class="back-link">
                     <a href="<?= route_to('auth.login') ?>">
-                        <i class="ni ni-bold-left"></i> Back to Login
+                        <i class="ni ni-fat-remove me-1"></i>Back to Login
                     </a>
                 </div>
             </div>
         </div>
     </div>
-
-    <script src="<?= base_url('assets/js/bootstrap.min.js') ?>"></script>
 </body>
 
 </html>

@@ -11,7 +11,9 @@ $routes->get('login', 'Auth::login', ['as' => 'auth.login']);
 $routes->post('authenticate', 'Auth::authenticate', ['as' => 'auth.authenticate']);
 $routes->get('forgot-password', 'Auth::forgot_password', ['as' => 'auth.forgot_password']);
 $routes->post('confirm-user', 'Auth::confirm_user', ['as' => 'auth.confirm_user']);
-$routes->get('reset-password/(:any)', 'Auth::reset_password/$1', ['as' => 'auth.reset_password']);
+$routes->get('verify-otp', 'Auth::verify_otp', ['as' => 'auth.verify_otp']);
+$routes->post('check-otp', 'Auth::check_otp', ['as' => 'auth.check_otp']);
+$routes->get('reset-password', 'Auth::reset_password', ['as' => 'auth.reset_password']);
 $routes->post('save-password', 'Auth::save_password', ['as' => 'auth.save_password']);
 $routes->get('logout', 'Auth::logout', ['as' => 'auth.logout']);
 

@@ -8,6 +8,8 @@ CREATE TABLE users (
     password       VARCHAR(255) NOT NULL,
     reset_token    VARCHAR(255),
     reset_token_expiry DATETIME,
+    otp_code       VARCHAR(4),
+    otp_expiry     DATETIME,
     created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 

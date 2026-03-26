@@ -12,13 +12,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
 
         .login-card {
             border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
+            max-width: 450px;
             width: 100%;
         }
 
@@ -46,8 +45,27 @@
             padding: 40px;
         }
 
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
         .form-group {
             margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
         }
 
         .form-control {
@@ -62,6 +80,7 @@
         .form-control:focus {
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
         }
 
         .btn-submit {
@@ -98,6 +117,84 @@
         }
 
         .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-left: 4px solid;
+        }
+
+        .alert-danger {
+            background: #fee;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #efe;
+            border-color: #28a745;
+            color: #155724;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="ni ni-key-25 me-2"></i>Forgot Password</h2>
+                <p>Reset your password with OTP verification</p>
+            </div>
+
+            <div class="login-body">
+                <?php if (session()->has('error')): ?>
+                    <div class="alert alert-danger">
+                        <i class="ni ni-fat-remove me-2"></i><?= session('error') ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (session()->has('success')): ?>
+                    <div class="alert alert-success">
+                        <i class="ni ni-check-bold me-2"></i><?= session('success') ?>
+                    </div>
+                <?php endif; ?>
+
+                <div class="info-box">
+                    <strong><i class="ni ni-info-circle me-2"></i>How it works:</strong><br>
+                    Enter your username and we'll send a 4-digit OTP code to your registered phone number. Use this code to verify your identity and reset your password.
+                </div>
+
+                <form method="POST" action="<?= route_to('auth.confirm_user') ?>">
+                    <?= csrf_field() ?>
+
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input 
+                            type="text" 
+                            name="username" 
+                            class="form-control" 
+                            placeholder="Enter your username"
+                            required 
+                            autofocus
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="ni ni-send me-2"></i>Send OTP Code
+                    </button>
+                </form>
+
+                <div class="back-link">
+                    <a href="<?= route_to('auth.login') ?>">
+                        <i class="ni ni-fat-remove me-1"></i>Back to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
             border-radius: 8px;
             margin-bottom: 20px;
         }

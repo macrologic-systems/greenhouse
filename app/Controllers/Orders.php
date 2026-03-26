@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Order;
 use App\Models\Customer;
+use App\Controllers\Auth;
 
 class Orders extends BaseController
 {

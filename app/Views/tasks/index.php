@@ -46,32 +46,32 @@
                             <td>
                                 <?php 
                                     $statusBadge = match($task['status'] ?? '') {
-                                        'pending' => 'bg-warning',
-                                        'in_progress' => 'bg-info',
-                                        'completed' => 'bg-success',
-                                        'cancelled' => 'bg-danger',
-                                        default => 'bg-secondary'
+                                        'pending' => 'bg-gradient-warning',
+                                        'in_progress' => 'bg-gradient-info',
+                                        'completed' => 'bg-gradient-success',
+                                        'cancelled' => 'bg-gradient-danger',
+                                        default => 'bg-gradient-secondary'
                                     };
                                 ?>
-                                <span class="badge <?= $statusBadge ?>"><?= ucfirst(str_replace('_', ' ', $task['status'] ?? 'unknown')) ?></span>
+                                <span class="badge badge-sm <?= $statusBadge ?>"><?= ucfirst(str_replace('_', ' ', $task['status'] ?? 'unknown')) ?></span>
                             </td>
                             <td>
                                 <?php 
                                     $priorityBadge = match($task['priority'] ?? '') {
-                                        'low' => 'bg-success',
-                                        'medium' => 'bg-warning',
-                                        'high' => 'bg-danger',
-                                        default => 'bg-secondary'
+                                        'low' => 'bg-gradient-success',
+                                        'medium' => 'bg-gradient-warning',
+                                        'high' => 'bg-gradient-danger',
+                                        default => 'bg-gradient-secondary'
                                     };
                                 ?>
-                                <span class="badge <?= $priorityBadge ?>"><?= ucfirst($task['priority'] ?? 'unknown') ?></span>
+                                <span class="badge badge-sm <?= $priorityBadge ?>"><?= ucfirst($task['priority'] ?? 'unknown') ?></span>
                             </td>
                             <td>
                                 <p class="text-sm text-secondary mb-0"><?= $task['due_date'] ? date('M d, Y', strtotime($task['due_date'])) : '-' ?></p>
                             </td>
                             <td>
-                                <a href="<?= route_to('tasks.edit', $task['id']) ?>" class="btn btn-sm btn-info">Edit</a>
-                                <form action="<?= route_to('tasks.delete', $task['id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                <a href="<?= route_to('tasks.edit', $task['task_id']) ?>" class="btn btn-sm btn-info">Edit</a>
+                                <form action="<?= route_to('tasks.delete', $task['task_id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="_method" value="DELETE">
                                     <button type="submit" class="btn btn-sm btn-danger">Delete</button>
