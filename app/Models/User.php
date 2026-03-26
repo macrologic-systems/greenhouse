@@ -11,7 +11,7 @@ class User extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['name', 'username', 'email', 'phone', 'role', 'password', 'reset_token', 'reset_token_expiry', 'otp_code', 'otp_expiry', 'created_at'];
+    protected $allowedFields = ['name', 'username', 'email', 'phone', 'role', 'password', 'reset_token', 'reset_token_expiry', 'created_at'];
 
     protected bool $allowEmptyInserts = false;
 
@@ -119,52 +119,6 @@ class User extends Model
         return $this->update($userId, [
             'reset_token' => null,
             'reset_token_expiry' => null,
-        ]);
-    }
-
-    /**
-     * Generate OTP (4-digit code)
-     */
-    public function generateOTP(int $userId): string
-    {
-        $otp = str_pad((string)random_int(0, 9999), 4, '0', STR_PAD_LEFT);
-        $expiry = date('Y-m-d H:i:s', strtotime('+10 minutes'));
-        
-        $this->update($userId, [
-            'otp_code' => $otp,
-            'otp_expiry' => $expiry,
-        ]);
-        
-        return $otp;
-    }
-
-    /**
-     * Verify OTP code
-     */
-    public function verifyOTP(int $userId, string $otp): bool
-    {
-        $user = $this->find($userId);
-        
-        if (!$user) {
-            return false;
-        }
-
-        // Check if OTP matches and hasn't expired
-        if ($user['otp_code'] === $otp && strtotime($user['otp_expiry']) > time()) {
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Clear OTP after verification
-     */
-    public function clearOTP(int $userId)
-    {
-        return $this->update($userId, [
-            'otp_code' => null,
-            'otp_expiry' => null,
         ]);
     }
 }

@@ -35,7 +35,7 @@
                         <?php foreach ($greenhouses as $greenhouse): ?>
                             <tr>
                                 <td class="ps-2">
-                                    <p class="text-secondary text-xs font-weight-bold ps-3"><?= esc($greenhouse['name']) ?></p>
+                                    <p class="text-xs font-weight-bold ps-3"><?= esc($greenhouse['name']) ?></p>
                                 </td>
                                 <td class="align-middle text-center">
                                     <p class="text-secondary text-xs"><?= esc($greenhouse['location'] ?? '-') ?></p>

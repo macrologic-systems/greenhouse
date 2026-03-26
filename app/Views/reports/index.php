@@ -2,12 +2,6 @@
 
 <?= $this->section('content') ?>
 
-<div class="row mb-4">
-    <div class="col-md-12">
-        <h3 class="mb-0"><?= $heading ?? 'Reports & Analytics' ?></h3>
-        <p class="text-muted mt-2">Get insights into your greenhouse operations</p>
-    </div>
-</div>
 
 <div class="row">
     <div class="col-lg-3 col-md-6 mb-4">
@@ -18,7 +12,7 @@
                         <p class="text-sm text-muted mb-2">Total Greenhouses</p>
                         <h3 class="font-weight-bolder mb-0"><?= $total_greenhouses ?? 0 ?></h3>
                     </div>
-                    <div class="icon icon-shape icon-sm bg-gradient-primary shadow-primary text-center rounded-circle">
+                    <div class="icon icon-shape bg-gradient-primary shadow-primary text-center rounded-circle">
                         <i class="ni ni-building text-lg opacity-10"></i>
                     </div>
                 </div>
@@ -34,8 +28,8 @@
                         <p class="text-sm text-muted mb-2">Total Orders</p>
                         <h3 class="font-weight-bolder mb-0"><?= $total_orders ?? 0 ?></h3>
                     </div>
-                    <div class="icon icon-shape icon-sm bg-gradient-success shadow-success text-center rounded-circle">
-                        <i class="ni ni-shopping-cart text-lg opacity-10"></i>
+                    <div class="icon icon-shape bg-gradient-success shadow-success text-center rounded-circle">
+                        <i class="ni ni-cart text-lg opacity-10"></i>
                     </div>
                 </div>
             </div>
@@ -50,8 +44,8 @@
                         <p class="text-sm text-muted mb-2">Low Stock Items</p>
                         <h3 class="font-weight-bolder mb-0"><?= $low_stock_items ?? 0 ?></h3>
                     </div>
-                    <div class="icon icon-shape icon-sm bg-gradient-warning shadow-warning text-center rounded-circle">
-                        <i class="ni ni-box text-lg opacity-10"></i>
+                    <div class="icon icon-shape bg-gradient-warning shadow-warning text-center rounded-circle">
+                        <i class="ni ni-box-2 text-lg opacity-10"></i>
                     </div>
                 </div>
             </div>
@@ -66,8 +60,8 @@
                         <p class="text-sm text-muted mb-2">Total Seedlings</p>
                         <h3 class="font-weight-bolder mb-0"><?= $total_seedlings ?? 0 ?></h3>
                     </div>
-                    <div class="icon icon-shape icon-sm bg-gradient-info shadow-info text-center rounded-circle">
-                        <i class="ni ni-seed text-lg opacity-10"></i>
+                    <div class="icon icon-shape bg-gradient-info shadow-info text-center rounded-circle">
+                        <i class="ni ni-bullet-list-67 text-lg opacity-10"></i>
                     </div>
                 </div>
             </div>

@@ -3,14 +3,20 @@
 namespace App\Controllers;
 
 use App\Models\User;
+use App\Models\OTP;
+use App\Controllers\Notifications;
 
 class Auth extends BaseController
 {
     protected $userModel;
+    protected $otpModel;
+    protected $notificationsController;
 
     public function __construct()
     {
         $this->userModel = new User();
+        $this->otpModel = new OTP();
+        $this->notificationsController = new Notifications();
     }
 
     /**
@@ -81,12 +87,24 @@ class Auth extends BaseController
             return redirect()->back()->with('error', 'Username not found');
         }
 
-        // Generate OTP (4-digit code)
-        $otp = $this->userModel->generateOTP($user['user_id']);
+        if (empty($user['phone'])) {
+            return redirect()->back()->with('error', 'Phone number not found in your profile');
+        }
 
-        // TODO: Send OTP via SMS (e.g., using Twilio)
-        // For now, store in session for testing. In production, send via SMS to user's phone
-        // Example: $this->sendOtpViaSMS($user['phone'], $otp);
+        // Delete any existing unverified OTPs for this user
+        $this->otpModel->deleteUserOTPs($user['user_id']);
+
+        // Generate OTP (4-digit code) with 5-minute expiry
+        $otp = $this->otpModel->generateOTP($user['user_id'], $user['phone']);
+
+        // Send OTP via SMS using Notifications controller
+        try {
+            $otpMessage = "Your Greenhouse Management OTP is: {$otp}. Valid for 5 minutes.";
+            $this->notificationsController->sendOTP($user['phone'], $otpMessage);
+        } catch (\Exception $e) {
+            log_message('error', 'Failed to send OTP: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Failed to send OTP. Please try again later.');
+        }
 
         // Store user info in session for verification
         session()->set([
@@ -130,8 +148,8 @@ class Auth extends BaseController
                             ->with('error', 'Session expired. Please try again');
         }
 
-        // Verify OTP
-        if (!$this->userModel->verifyOTP($userId, $otp)) {
+        // Verify OTP using OTP model
+        if (!$this->otpModel->verifyOTP($userId, $otp)) {
             return redirect()->back()->with('error', 'Invalid or expired OTP');
         }
 
@@ -183,8 +201,8 @@ class Auth extends BaseController
 
         // Update password
         if ($this->userModel->update($userId, ['password' => $password])) {
-            // Clear OTP
-            $this->userModel->clearOTP($userId);
+            // Delete all OTPs for this user
+            $this->otpModel->deleteUserOTPs($userId);
 
             // Clear session
             session()->remove(['otp_user_id', 'otp_verified', 'otp_phone']);

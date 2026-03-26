@@ -26239,6 +26239,14 @@ p,
   font-size: 1.25rem;
 }
 
+.text-2xl {
+  font-size: 2.5rem !important;
+}
+
+.text-xl {
+  font-size: 1.5rem !important;
+}
+
 .text-lg {
   font-size: 1.125rem !important;
 }

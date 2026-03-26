@@ -8,9 +8,20 @@ CREATE TABLE users (
     password       VARCHAR(255) NOT NULL,
     reset_token    VARCHAR(255),
     reset_token_expiry DATETIME,
-    otp_code       VARCHAR(4),
-    otp_expiry     DATETIME,
     created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE otps (
+    otp_id       BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id      BIGINT UNSIGNED NOT NULL,
+    otp_code     VARCHAR(4) NOT NULL COMMENT '4-digit OTP code',
+    phone        VARCHAR(50) NOT NULL COMMENT 'Phone number OTP was sent to',
+    is_verified  TINYINT(1) DEFAULT 0 COMMENT 'Whether OTP was verified',
+    created_at   DATETIME NOT NULL,
+    expires_at   DATETIME NOT NULL COMMENT 'OTP expiration time (5 minutes)',
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    KEY (otp_code),
+    KEY (user_id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE greenhouses (
