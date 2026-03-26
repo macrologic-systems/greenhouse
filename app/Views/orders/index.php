@@ -41,7 +41,7 @@
                                     <p class="text-xs font-weight-bold ps-3">#<?= $order['order_id'] ?></p>
                                 </td>
                                 <td class="align-middle text-center">
-                                    <p class="text-xs text-secondary"><?= esc($order['customer_id']) ?></p>
+                                    <p class="text-xs text-secondary"><?= esc($order['customer']) ?></p>
                                 </td>
                                 <td class="align-middle text-center">
                                     <p class="text-xs font-weight-bold ">KSh <?= number_format($order['total_amount'], 2) ?></p>

@@ -70,6 +70,6 @@ $routes->group('', ['filter' => 'auth'], static function($routes) {
     $routes->get('users/create', 'Users::create', ['as' => 'users.create']);
     $routes->post('users/store', 'Users::store', ['as' => 'users.store']);
     $routes->get('users/edit/(:num)', 'Users::edit/$1', ['as' => 'users.edit']);
-    $routes->put('users/update/(:num)', 'Users::update/$1', ['as' => 'users.update']);
+    $routes->post('users/update/(:num)', 'Users::update/$1', ['as' => 'users.update']);
     $routes->delete('users/delete/(:num)', 'Users::delete/$1', ['as' => 'users.delete']);
 });

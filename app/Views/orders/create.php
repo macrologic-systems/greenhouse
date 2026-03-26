@@ -18,7 +18,7 @@
                                 id="customer_id" name="customer_id" required>
                             <option value="">Select a customer</option>
                             <?php foreach ($customers as $customer): ?>
-                                <option value="<?= $customer['id'] ?>" <?= old('customer_id') == $customer['id'] ? 'selected' : '' ?>>
+                                <option value="<?= $customer['customer_id'] ?>" <?= old('customer_id') == $customer['customer_id'] ? 'selected' : '' ?>>
                                     <?= esc($customer['name']) ?>
                                 </option>
                             <?php endforeach; ?>

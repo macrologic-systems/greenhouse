@@ -6,7 +6,7 @@
                     © <script>
                         document.write(new Date().getFullYear())
                     </script>,
-                    Greenhouse Management System. All rights reserved.
+                   Macrologic Systems & Software Ltd. All rights reserved.
                 </div>
             </div>
             <div class="col-lg-6">

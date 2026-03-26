@@ -9,7 +9,7 @@
                 <h6><?= $heading ?? 'Add Greenhouse' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('greenhouses.store') ?>" method="POST">
+                <form action="<?= route_to('greenhouses.update') ?>" method="POST">
                     <?= csrf_field() ?>
 
                     <div class="mb-3">

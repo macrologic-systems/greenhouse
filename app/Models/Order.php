@@ -16,10 +16,10 @@ class Order extends Model
     protected bool $allowEmptyInserts = false;
 
     // Dates
-    protected $useTimestamps = true;
+    protected $useTimestamps = false;
     protected $dateFormat = 'datetime';
     protected $createdField = 'order_date';
-    protected $updatedField = null;
+    protected $updatedField = '';
     protected $deletedField = null;
 
     // Validation

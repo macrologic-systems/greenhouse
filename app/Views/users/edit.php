@@ -11,8 +11,7 @@
             <div class="card-body p-4">
                 <form method="post" action="<?= route_to('users.update', $user['user_id']) ?>" novalidate>
                     <?= csrf_field() ?>
-                    <input type="hidden" name="_method" value="PUT">
-
+                    
                     <!-- Name -->
                     <div class="mb-3">
                         <label for="name" class="form-label">Name <span class="text-danger">*</span></label>

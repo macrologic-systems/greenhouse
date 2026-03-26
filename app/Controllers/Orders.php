@@ -20,6 +20,12 @@ class Orders extends BaseController
     public function index()
     {
         $orders = $this->orderModel->findAll();
+        
+        foreach ($orders as &$order) {
+            $customer = $this->customerModel->find($order['customer_id']);
+            $order['customer'] = $customer ? $customer['name'] : 'Unknown';
+        }
+        
         $data = [
             'title' => 'Orders',
             'heading' => 'Orders Management',
