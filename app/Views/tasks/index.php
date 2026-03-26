@@ -5,8 +5,10 @@
 
 <?php if (session()->has('success')): ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <?= session('success') ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <span class="alert-text text-white"><?= session('success') ?></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
 <?php endif; ?>
 
@@ -40,7 +42,7 @@
                                     <p class="text-secondary text-xs font-weight-bold ps-3"><?= esc($task['title']) ?></p>
                                 </td>
                                 <td class="align-middle text-center">
-                                    <p class="text-secondary text-xs font-weight-bold"><?= esc($task['assigned_to'] ?? '-') ?></p>
+                                    <p class="text-secondary text-xs font-weight-bold"><?= esc($task['assigned_to_name'] ?? '-') ?></p>
                                 </td>
                                 <td class="align-middle text-center text-sm">
                                     <?php

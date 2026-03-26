@@ -22,6 +22,12 @@ class Tasks extends BaseController
     public function index()
     {
         $tasks = $this->taskModel->findAll();
+
+        foreach ($tasks as &$task) {
+            $task['assigned_to_name'] = $this->userModel->find($task['assigned_to'])['name'] ?? 'Unassigned';
+            $task['greenhouse_name'] = $this->greenhouseModel->find($task['greenhouse_id'])['name'] ?? 'N/A';
+        }
+
         $data = [
             'title' => 'Tasks',
             'heading' => 'Tasks Management',
@@ -37,7 +43,9 @@ class Tasks extends BaseController
         $greenhouses = $this->greenhouseModel->findAll();
         $data = [
             'title' => 'Add Task',
-            'heading' => 'Add New Task',            'breadcrumb' => 'Add Task',            'users' => $users,
+            'heading' => 'Add New Task',
+            'breadcrumb' => 'Add Task',
+            'users' => $users,
             'greenhouses' => $greenhouses,
             'statuses' => ['pending' => 'Pending', 'in_progress' => 'In Progress', 'completed' => 'Completed', 'cancelled' => 'Cancelled'],
         ];
@@ -95,8 +103,10 @@ class Tasks extends BaseController
             'assigned_to' => $this->request->getPost('assigned_to'),
             'greenhouse_id' => $this->request->getPost('greenhouse_id'),
             'status' => $this->request->getPost('status'),
-            'due_date' => $this->request->getPost('due_date'),
+            'due_date' => $this->request->getPost('due_date')
         ];
+
+        log_message('debug', 'Updating task ID: ' . $id . ' | Data: ' . print_r($formData, true));
 
         if ($this->taskModel->update($id, $formData)) {
             return redirect()->to(route_to('tasks'))->with('success', 'Task updated successfully');

@@ -14,8 +14,8 @@
 
                     <div class="mb-3">
                         <label for="title" class="form-label">Task Title <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control <?= (session('errors.title')) ? 'is-invalid' : '' ?>" 
-                               id="title" name="title" value="<?= old('title') ?>" required>
+                        <input type="text" class="form-control <?= (session('errors.title')) ? 'is-invalid' : '' ?>"
+                            id="title" name="title" value="<?= old('title') ?>" required>
                         <?php if (session('errors.title')): ?>
                             <div class="invalid-feedback"><?= session('errors.title') ?></div>
                         <?php endif; ?>
@@ -32,7 +32,7 @@
                             <select class="form-select" id="assigned_to" name="assigned_to">
                                 <option value="">Select staff member</option>
                                 <?php foreach ($users as $user): ?>
-                                    <option value="<?= $user['id'] ?>" <?= old('assigned_to') == $user['id'] ? 'selected' : '' ?>>
+                                    <option value="<?= $user['user_id'] ?>" <?= old('assigned_to') == $user['user_id'] ? 'selected' : '' ?>>
                                         <?= esc($user['name']) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -44,7 +44,7 @@
                             <select class="form-select" id="greenhouse_id" name="greenhouse_id">
                                 <option value="">Select greenhouse</option>
                                 <?php foreach ($greenhouses as $greenhouse): ?>
-                                    <option value="<?= $greenhouse['id'] ?>" <?= old('greenhouse_id') == $greenhouse['id'] ? 'selected' : '' ?>>
+                                    <option value="<?= $greenhouse['greenhouse_id'] ?>" <?= old('greenhouse_id') == $greenhouse['greenhouse_id'] ? 'selected' : '' ?>>
                                         <?= esc($greenhouse['name']) ?>
                                     </option>
                                 <?php endforeach; ?>

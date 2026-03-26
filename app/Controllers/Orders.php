@@ -48,7 +48,7 @@ class Orders extends BaseController
             'customer_id' => $this->request->getPost('customer_id'),
             'total_amount' => $this->request->getPost('total_amount'),
             'status' => $this->request->getPost('status'),
-            'created_by' => auth()->id(),
+            'created_by' => session()->get('user_id'),
         ];
 
         if ($this->orderModel->insert($formData)) {

@@ -9,7 +9,7 @@
                 <h6><?= $heading ?? 'Edit Task' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('tasks.update', $task['id']) ?>" method="POST">
+                <form action="<?= route_to('tasks.update', $task['task_id']) ?>" method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="_method" value="PUT">
 
@@ -33,7 +33,7 @@
                             <select class="form-select" id="assigned_to" name="assigned_to">
                                 <option value="">Select staff member</option>
                                 <?php foreach ($users as $user): ?>
-                                    <option value="<?= $user['id'] ?>" <?= old('assigned_to', $task['assigned_to']) == $user['id'] ? 'selected' : '' ?>>
+                                    <option value="<?= $user['user_id'] ?>" <?= old('assigned_to', $task['assigned_to']) == $user['user_id'] ? 'selected' : '' ?>>
                                         <?= esc($user['name']) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -45,7 +45,7 @@
                             <select class="form-select" id="greenhouse_id" name="greenhouse_id">
                                 <option value="">Select greenhouse</option>
                                 <?php foreach ($greenhouses as $greenhouse): ?>
-                                    <option value="<?= $greenhouse['id'] ?>" <?= old('greenhouse_id', $task['greenhouse_id']) == $greenhouse['id'] ? 'selected' : '' ?>>
+                                    <option value="<?= $greenhouse['greenhouse_id'] ?>" <?= old('greenhouse_id', $task['greenhouse_id']) == $greenhouse['greenhouse_id'] ? 'selected' : '' ?>>
                                         <?= esc($greenhouse['name']) ?>
                                     </option>
                                 <?php endforeach; ?>

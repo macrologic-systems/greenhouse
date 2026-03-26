@@ -19,9 +19,6 @@ class Auth extends BaseController
         $this->notificationsController = new Notifications();
     }
 
-    /**
-     * Show login form
-     */
     public function login()
     {
         return view('auth/login');
