@@ -9,7 +9,7 @@
                 <h6><?= $heading ?? 'Edit Customer' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('customers.update', $customer['id']) ?>" method="POST">
+                <form action="<?= route_to('customers.update', $customer['customer_id']) ?>" method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="_method" value="PUT">
 

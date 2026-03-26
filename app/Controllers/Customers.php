@@ -45,6 +45,9 @@ class Customers extends BaseController
         ];
 
         if ($this->customerModel->insert($formData)) {
+            // $sms = new Notifications();
+            // $sms->sendSMS($formData['phone'], "Hello " . $formData['name'] . ", welcome to our greenhouse management system!");
+
             return redirect()->to(route_to('customers'))->with('success', 'Customer added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->customerModel->errors());
