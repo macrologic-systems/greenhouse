@@ -23,7 +23,7 @@
         }
 
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
             color: white;
             padding: 30px;
             border-radius: 15px 15px 0 0;
@@ -34,6 +34,7 @@
             margin: 0;
             font-size: 28px;
             font-weight: 700;
+            color: white;
         }
 
         .login-header p {
@@ -67,7 +68,8 @@
         .btn-login {
             width: 100%;
             height: 45px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             border: none;
             border-radius: 8px;
@@ -155,8 +157,7 @@
                             placeholder="Enter your username"
                             value="<?= old('username') ?>"
                             required
-                            autofocus
-                        >
+                            autofocus>
                     </div>
 
                     <div class="form-group">
@@ -167,8 +168,7 @@
                             id="password"
                             name="password"
                             placeholder="Enter your password"
-                            required
-                        >
+                            required>
                     </div>
 
                     <button type="submit" class="btn-login">
@@ -189,24 +189,24 @@
 </body>
 
 </html>
-    <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
-    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-    <title>
-        Plantox | Sign In
-    </title>
-    <!--     Fonts and icons     -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
-    <!-- Nucleo Icons -->
-    <link href="https://demos.creative-tim.com/argon-dashboard-pro/assets/css/nucleo-icons.css" rel="stylesheet" />
-    <link href="https://demos.creative-tim.com/argon-dashboard-pro/assets/css/nucleo-svg.css" rel="stylesheet" />
-    <!-- Font Awesome Icons -->
-    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
-    <!-- CSS Files -->
-    <link id="pagestyle" href="<?= base_url('/assets/css/argon-dashboard.css?v=2.1.0') ?>/assets/css/argon-dashboard.css?v=2.1.0" rel="stylesheet" />
+<link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<title>
+    Plantox | Sign In
+</title>
+<!--     Fonts and icons     -->
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+<!-- Nucleo Icons -->
+<link href="https://demos.creative-tim.com/argon-dashboard-pro/assets/css/nucleo-icons.css" rel="stylesheet" />
+<link href="https://demos.creative-tim.com/argon-dashboard-pro/assets/css/nucleo-svg.css" rel="stylesheet" />
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+<!-- CSS Files -->
+<link id="pagestyle" href="<?= base_url('/assets/css/argon-dashboard.css?v=2.1.0') ?>/assets/css/argon-dashboard.css?v=2.1.0" rel="stylesheet" />
 </head>
 
 <body class="">
-    
+
     <main class="main-content  mt-0">
         <section>
             <div class="page-header min-vh-100">

@@ -9,7 +9,7 @@
                 <h6><?= $heading ?? 'Edit Greenhouse' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('greenhouses.update', $greenhouse['id']) ?>" method="POST">
+                <form action="<?= route_to('greenhouses.update', $greenhouse['greenhouse_id']) ?>" method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="_method" value="PUT">
 

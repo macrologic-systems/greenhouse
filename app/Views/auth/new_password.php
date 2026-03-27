@@ -22,7 +22,8 @@
         }
 
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             padding: 30px;
             border-radius: 15px 15px 0 0;
@@ -75,7 +76,8 @@
         .btn-submit {
             width: 100%;
             height: 45px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             border: none;
             border-radius: 8px;
@@ -192,25 +194,23 @@
 
                     <div class="form-group">
                         <label class="form-label">New Password</label>
-                        <input 
-                            type="password" 
-                            name="password" 
-                            class="form-control" 
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
                             placeholder="Enter new password"
-                            required 
-                            autofocus
-                        >
+                            required
+                            autofocus>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Confirm Password</label>
-                        <input 
-                            type="password" 
-                            name="confirm_password" 
-                            class="form-control" 
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            class="form-control"
                             placeholder="Confirm new password"
-                            required
-                        >
+                            required>
                     </div>
 
                     <button type="submit" class="btn-submit">

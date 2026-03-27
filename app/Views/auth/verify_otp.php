@@ -22,7 +22,8 @@
         }
 
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             padding: 30px;
             border-radius: 15px 15px 0 0;
@@ -113,7 +114,8 @@
         .btn-login {
             width: 100%;
             height: 45px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             border: none;
             border-radius: 8px;
@@ -221,8 +223,8 @@
 
                     <div class="form-group">
                         <label class="form-label">Enter OTP Code</label>
-                        <input type="text" name="otp" class="form-control" placeholder="Enter 4-digit code" 
-                               maxlength="4" inputmode="numeric" pattern="\d{4}" required autofocus>
+                        <input type="text" name="otp" class="form-control" placeholder="Enter 4-digit code"
+                            maxlength="4" inputmode="numeric" pattern="\d{4}" required autofocus>
                     </div>
 
                     <button type="submit" class="btn-login">

@@ -1,16 +1,16 @@
 <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4 " id="sidenav-main">
     <div class="sidenav-header">
         <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
-        <a class="navbar-brand m-0" href="<?= route_to('dashboard') ?>">
-            <img src="<?= base_url('assets/img/logo-ct-dark.png') ?>" width="26px" height="26px" class="navbar-brand-img h-100" alt="main_logo">
-            <span class="ms-1 font-weight-bold">Greenhouse</span>
+        <a class="navbar-brand m-0 d-flex justify-content-center" href="<?= route_to('dashboard') ?>">
+            <img src="<?= base_url('assets/img/logos/plantox.png') ?>" width="120px"  class="navbar-brand-img" alt="main_logo">
+            
         </a>
     </div>
     <hr class="horizontal dark mt-0">
     <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link <?= (current_url() === route_to('dashboard')) ? 'active' : '' ?>" href="<?= route_to('dashboard') ?>">
+                <a class="nav-link <?= (strpos(current_url(), 'dashboard') !== false) ? 'active' : '' ?>" href="<?= route_to('dashboard') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                         <i class="ni ni-tv-2 text-dark text-sm opacity-10"></i>
                     </div>
@@ -75,34 +75,54 @@
             </li>
         </ul>
     </div>
-    <div class="sidenav-footer mx-3">
+    <hr class="horizontal dark my-2">
+    <div class="sidenav-footer position-absolute bottom-0 w-85 mx-3 mb-2">
         <?php if (session('isLoggedIn')): ?>
-        <div class="nav-item mb-2">
-            <a class="nav-link" href="<?= route_to('users.edit', session('user_id')) ?>">
-                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                    <i class="ni ni-single-02 text-dark text-sm opacity-10"></i>
+            <div class="btn-group dropup mt-7 w-100 nav-item">
+                <div class=" nav-link dropdown-toggle text-primary" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="flex-row d-flex align-items-center justify-content-center">
+                        <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="ni ni-circle-08 text-primary text-xl opacity-10"></i>
+
+                        </div>
+                        <span class="nav-link-text ms-1"></span> <?= session('username') ?></span>
+<div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="ni ni-bold-down text-primary text-xs mt-1 opacity-10"></i>
+
+                        </div>
+                    </div>
+
                 </div>
-                <span class="nav-link-text ms-1">Profile</span>
-            </a>
-        </div>
-        <div class="nav-item mb-2">
-            <a class="nav-link" href="#support-modal" data-bs-toggle="modal">
-                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                    <i class="ni ni-headphones text-dark text-sm opacity-10"></i>
-                </div>
-                <span class="nav-link-text ms-1">Support</span>
-            </a>
-        </div>
-        <div class="nav-item mb-3">
-            <a class="nav-link text-danger" href="<?= route_to('auth.logout') ?>">
-                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                    <i class="ni ni-user-run text-danger text-sm opacity-10"></i>
-                </div>
-                <span class="nav-link-text ms-1">Logout</span>
-            </a>
-        </div>
-        <hr class="horizontal dark my-2">
+                <ul class="dropdown-menu px-2 py-3" aria-labelledby="dropdownMenuButton">
+                    <li>
+                        <a class="nav-link d-flex" href="<?= route_to('users.edit', session('user_id')) ?>">
+                            <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                                <i class="ni ni-single-02 text-dark text-sm opacity-10"></i>
+                            </div>
+                            <span class="nav-link-text ms-1">Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link d-flex" href="#support-modal" data-bs-toggle="modal">
+                            <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                                <i class="ni ni-headphones text-dark text-sm opacity-10"></i>
+                            </div>
+                            <span class="nav-link-text ms-1">Support</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link text-danger d-flex" href="<?= route_to('auth.logout') ?>">
+                            <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                                <i class="ni ni-user-run text-danger text-sm opacity-10"></i>
+                            </div>
+                            <span class="nav-link-text ms-1">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
         <?php endif; ?>
-       
+
     </div>
 </aside>

@@ -22,7 +22,8 @@
         }
 
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             padding: 30px;
             border-radius: 15px 15px 0 0;
@@ -86,7 +87,8 @@
         .btn-submit {
             width: 100%;
             height: 45px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #344767 100%);
+
             color: white;
             border: none;
             border-radius: 8px;
@@ -169,14 +171,13 @@
 
                     <div class="form-group">
                         <label class="form-label">Username</label>
-                        <input 
-                            type="text" 
-                            name="username" 
-                            class="form-control" 
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
                             placeholder="Enter your username"
-                            required 
-                            autofocus
-                        >
+                            required
+                            autofocus>
                     </div>
 
                     <button type="submit" class="btn-submit">
@@ -195,17 +196,17 @@
 </body>
 
 </html>
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
+border-radius: 8px;
+margin-bottom: 20px;
+}
 
-        .info-text {
-            color: #666;
-            font-size: 13px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-    </style>
+.info-text {
+color: #666;
+font-size: 13px;
+margin-bottom: 20px;
+text-align: center;
+}
+</style>
 </head>
 
 <body>
@@ -244,8 +245,7 @@
                             placeholder="Enter your username"
                             value="<?= old('username') ?>"
                             required
-                            autofocus
-                        >
+                            autofocus>
                     </div>
 
                     <button type="submit" class="btn-submit">
