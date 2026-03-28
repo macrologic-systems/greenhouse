@@ -9,14 +9,14 @@
                 <h6><?= $heading ?? 'Edit Inventory Item' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('inventory.update', $item['id']) ?>" method="POST">
+                <form action="<?= route_to('inventory.update', $item['item_id']) ?>" method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="_method" value="PUT">
 
                     <div class="mb-3">
                         <label for="item_name" class="form-label">Item Name <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control <?= (session('errors.item_name')) ? 'is-invalid' : '' ?>" 
-                               id="item_name" name="item_name" value="<?= old('item_name', $item['item_name']) ?>" required>
+                        <input type="text" class="form-control <?= (session('errors.item_name')) ? 'is-invalid' : '' ?>"
+                            id="item_name" name="item_name" value="<?= old('item_name', $item['item_name']) ?>" required>
                         <?php if (session('errors.item_name')): ?>
                             <div class="invalid-feedback"><?= session('errors.item_name') ?></div>
                         <?php endif; ?>
@@ -30,8 +30,8 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="current_stock" class="form-label">Current Stock <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control <?= (session('errors.current_stock')) ? 'is-invalid' : '' ?>" 
-                                   id="current_stock" name="current_stock" value="<?= old('current_stock', $item['current_stock']) ?>" min="0" required>
+                            <input type="number" class="form-control <?= (session('errors.current_stock')) ? 'is-invalid' : '' ?>"
+                                id="current_stock" name="current_stock" value="<?= old('current_stock', $item['current_stock']) ?>" min="0" required>
                             <?php if (session('errors.current_stock')): ?>
                                 <div class="invalid-feedback"><?= session('errors.current_stock') ?></div>
                             <?php endif; ?>
@@ -39,8 +39,8 @@
 
                         <div class="col-md-6 mb-3">
                             <label for="reorder_level" class="form-label">Reorder Level <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control <?= (session('errors.reorder_level')) ? 'is-invalid' : '' ?>" 
-                                   id="reorder_level" name="reorder_level" value="<?= old('reorder_level', $item['reorder_level']) ?>" min="0" required>
+                            <input type="number" class="form-control <?= (session('errors.reorder_level')) ? 'is-invalid' : '' ?>"
+                                id="reorder_level" name="reorder_level" value="<?= old('reorder_level', $item['reorder_level']) ?>" min="0" required>
                             <?php if (session('errors.reorder_level')): ?>
                                 <div class="invalid-feedback"><?= session('errors.reorder_level') ?></div>
                             <?php endif; ?>

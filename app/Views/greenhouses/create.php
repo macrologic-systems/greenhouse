@@ -9,7 +9,7 @@
                 <h6><?= $heading ?? 'Add Greenhouse' ?></h6>
             </div>
             <div class="card-body p-4">
-                <form action="<?= route_to('greenhouses.update') ?>" method="POST">
+                <form action="<?= route_to('greenhouses.store') ?>" method="POST">
                     <?= csrf_field() ?>
 
                     <div class="mb-3">
@@ -36,7 +36,7 @@
                         <select class="form-select" id="manager_id" name="manager_id">
                             <option value="">Select a manager</option>
                             <?php foreach ($managers as $manager): ?>
-                                <option value="<?= $manager['id'] ?>" <?= old('manager_id') == $manager['id'] ? 'selected' : '' ?>>
+                                <option value="<?= $manager['user_id'] ?>" <?= old('manager_id') == $manager['user_id'] ? 'selected' : '' ?>>
                                     <?= esc($manager['name']) ?>
                                 </option>
                             <?php endforeach; ?>

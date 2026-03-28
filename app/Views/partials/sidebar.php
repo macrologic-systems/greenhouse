@@ -2,8 +2,8 @@
     <div class="sidenav-header">
         <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
         <a class="navbar-brand m-0 d-flex justify-content-center" href="<?= route_to('dashboard') ?>">
-            <img src="<?= base_url('assets/img/logos/plantox.png') ?>" width="120px"  class="navbar-brand-img" alt="main_logo">
-            
+            <img src="<?= base_url('assets/img/logos/plantox.png') ?>" width="120px" class="navbar-brand-img" alt="main_logo">
+
         </a>
     </div>
     <hr class="horizontal dark mt-0">
@@ -36,17 +36,33 @@
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'orders') !== false) ? 'active' : '' ?>" href="<?= route_to('orders') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                        <i class="ni ni-cart text-dark text-sm opacity-10"></i>
+                        <i class="bi bi-cart-check-fill  text-dark text-lg opacity-10"></i>
                     </div>
                     <span class="nav-link-text ms-1">Orders</span>
                 </a>
             </li>
+            <!-- <li class="nav-item">
+                <a class="nav-link <?= (strpos(current_url(), 'purchases') !== false) ? 'active' : '' ?>" href="<?= route_to('purchases') ?>">
+                    <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-basket2-fill text-dark text-lg opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Purchases</span>
+                </a>
+            </li> -->
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'greenhouses') !== false) ? 'active' : '' ?>" href="<?= route_to('greenhouses') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                         <i class="ni ni-building text-dark text-sm opacity-10"></i>
                     </div>
                     <span class="nav-link-text ms-1">Greenhouses</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?= (strpos(current_url(), 'crops') !== false) ? 'active' : '' ?>" href="<?= route_to('crops') ?>">
+                    <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-leaf-fill text-dark text-lg opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Crops</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -73,9 +89,16 @@
                     <span class="nav-link-text ms-1">Users</span>
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link <?= (strpos(current_url(), 'activity') !== false) ? 'active' : '' ?>" href="<?= route_to('activity') ?>">
+                    <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-activity text-dark text-lg opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Activity</span>
+                </a>
+            </li>
         </ul>
     </div>
-    <hr class="horizontal dark my-2">
     <div class="sidenav-footer position-absolute bottom-0 w-85 mx-3 mb-2">
         <?php if (session('isLoggedIn')): ?>
             <div class="btn-group dropup mt-7 w-100 nav-item">
@@ -86,7 +109,7 @@
 
                         </div>
                         <span class="nav-link-text ms-1"></span> <?= session('username') ?></span>
-<div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                             <i class="ni ni-bold-down text-primary text-xs mt-1 opacity-10"></i>
 
                         </div>
@@ -123,6 +146,7 @@
 
 
         <?php endif; ?>
+    <hr class="horizontal dark my-2">
 
     </div>
 </aside>

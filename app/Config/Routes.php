@@ -54,6 +54,14 @@ $routes->group('', ['filter' => 'auth'], static function($routes) {
     $routes->put('greenhouses/update/(:num)', 'Greenhouses::update/$1', ['as' => 'greenhouses.update']);
     $routes->delete('greenhouses/delete/(:num)', 'Greenhouses::delete/$1', ['as' => 'greenhouses.delete']);
 
+    // Crops Routes
+    $routes->get('crops', 'Crops::index', ['as' => 'crops']);
+    $routes->get('crops/create', 'Crops::create', ['as' => 'crops.create']);
+    $routes->post('crops/store', 'Crops::store', ['as' => 'crops.store']);
+    $routes->get('crops/edit/(:num)', 'Crops::edit/$1', ['as' => 'crops.edit']);
+    $routes->put('crops/update/(:num)', 'Crops::update/$1', ['as' => 'crops.update']);
+    $routes->delete('crops/delete/(:num)', 'Crops::delete/$1', ['as' => 'crops.delete']);
+
     // Reports Routes
     $routes->get('reports', 'Reports::index', ['as' => 'reports']);
 

@@ -19,6 +19,12 @@ class Greenhouses extends BaseController
     public function index()
     {
         $greenhouses = $this->greenhouseModel->findAll();
+        $managers = $this->userModel->where('role', 'manager')->findAll();
+
+        foreach ($greenhouses as &$greenhouse) {
+            $greenhouse['manager_name'] = $this->userModel->find($greenhouse['manager_id'])['name'] ?? 'Unassigned';
+        }
+
         $data = [
             'title' => 'Greenhouses',
             'heading' => 'Greenhouses Management',
@@ -31,6 +37,7 @@ class Greenhouses extends BaseController
     public function create()
     {
         $managers = $this->userModel->where('role', 'manager')->findAll();
+
         $data = [
             'title' => 'Add Greenhouse',
             'heading' => 'Add New Greenhouse',
@@ -65,7 +72,9 @@ class Greenhouses extends BaseController
         $managers = $this->userModel->where('role', 'manager')->findAll();
         $data = [
             'title' => 'Edit Greenhouse',
-            'heading' => 'Edit Greenhouse',            'breadcrumb' => 'Edit Greenhouse',            'greenhouse' => $greenhouse,
+            'heading' => 'Edit Greenhouse',
+            'breadcrumb' => 'Edit Greenhouse',
+            'greenhouse' => $greenhouse,
             'managers' => $managers,
         ];
         return view('greenhouses/edit', $data);

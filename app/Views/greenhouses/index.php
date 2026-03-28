@@ -44,7 +44,7 @@
                                     <p class="text-secondary text-xs"><?= esc($greenhouse['size'] ?? '-') ?></p>
                                 </td>
                                 <td class="align-middle text-center">
-                                    <p class="text-secondary text-xs"><?= esc($greenhouse['manager_id'] ?? '-') ?></p>
+                                    <p class="text-secondary text-xs"><?= esc($greenhouse['manager_name'] ?? '-') ?></p>
                                 </td>
                                 <td class="d-flex justify-content-center gap-2 align-items-center">
                                     <a href="<?= route_to('greenhouses.edit', $greenhouse['greenhouse_id']) ?>" class="btn btn-sm btn-info">Edit</a>

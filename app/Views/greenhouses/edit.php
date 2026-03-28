@@ -37,7 +37,7 @@
                         <select class="form-select" id="manager_id" name="manager_id">
                             <option value="">Select a manager</option>
                             <?php foreach ($managers as $manager): ?>
-                                <option value="<?= $manager['id'] ?>" <?= old('manager_id', $greenhouse['manager_id']) == $manager['id'] ? 'selected' : '' ?>>
+                                <option value="<?= $manager['user_id'] ?>" <?= old('manager_id', $greenhouse['manager_id']) == $manager['user_id'] ? 'selected' : '' ?>>
                                     <?= esc($manager['name']) ?>
                                 </option>
                             <?php endforeach; ?>
