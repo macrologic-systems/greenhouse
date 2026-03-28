@@ -11,7 +11,7 @@ class Crop extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['crop_name', 'variety', 'description'];
+    protected $allowedFields = ['crop_name', 'variety', 'description', 'price_per_seedling'];
 
     protected bool $allowEmptyInserts = false;
 

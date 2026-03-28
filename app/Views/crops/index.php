@@ -24,9 +24,10 @@
                 <thead>
                     <tr>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Name</th>
-                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Location</th>
-                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Size</th>
-                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Manager</th>
+                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Name</th>
+                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Variety</th>
+                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Description</th>
+                        <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Price per Seedling</th>
                         <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Actions</th>
                     </tr>
                 </thead>
@@ -45,6 +46,9 @@
                                 </td>
                                 <td class="align-middle text-center">
                                     <p class="text-secondary text-xs"><?= esc($crop['description'] ?? '-') ?></p>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <p class="text-secondary text-xs"><?= esc($crop['price_per_seedling'] ?? '-') ?></p>
                                 </td>
                                 <td class="d-flex justify-content-center gap-2 align-items-center">
                                     <a href="<?= route_to('crops.edit', $crop['crop_id']) ?>" class="btn btn-sm btn-info">Edit</a>

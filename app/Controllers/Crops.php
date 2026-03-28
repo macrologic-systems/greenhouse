@@ -11,7 +11,7 @@ use CodeIgniter\HTTP\ResponseInterface;
 class Crops extends BaseController
 {
 
-protected $greenhouseModel;
+    protected $greenhouseModel;
     protected $userModel;
     protected $cropModel;
 
@@ -31,5 +31,66 @@ protected $greenhouseModel;
             'crops' => $crops,
         ];
         return view('crops/index', $data);
+    }
+
+    public function create()
+    {
+        $crop = $this->cropModel->find();
+        return view('crops/create', [
+            'title'      => 'Create Crop',
+            'heading'    => 'Create Crop',
+            'breadcrumb' => 'Create Crop',
+        ]);
+    }
+    public function edit($id)
+    {
+        $crop = $this->cropModel->find($id);
+        if (!$crop) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Crop not found");
+        }
+
+        return view('crops/edit', [
+            'title'      => 'Edit Crop',
+            'heading'    => 'Edit Crop',
+            'breadcrumb' => 'Edit Crop',
+            'crop'       => $crop,
+        ]);
+    }
+
+    public function store()
+    {
+        $formData = [
+            'crop_name'          => $this->request->getPost('name'),
+            'variety'            => $this->request->getPost('variety') ?? null, 
+            'description'        => $this->request->getPost('description') ?? null, 
+            'price_per_seedling' => $this->request->getPost('price_per_seedling'),
+        ];
+
+        if ($this->cropModel->insert($formData)) {
+            return redirect()->to(route_to('crops'))->with('success', 'Crop added successfully');
+        }
+
+        return redirect()->back()->withInput()->with('errors', $this->cropModel->errors());
+    }
+
+    public function update($id)
+    {
+        $crop = $this->cropModel->find($id);
+        if (!$crop) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Crop not found");
+        }
+
+        $formData = [
+            'crop_name'          => $this->request->getPost('name'),
+            'variety'            => $this->request->getPost('variety') ?? null,
+            'description'        => $this->request->getPost('description') ?? null,
+            'price_per_seedling' => $this->request->getPost('price_per_seedling'),
+        ];
+
+        if ($this->cropModel->update($id, $formData)) {
+            return redirect()->to(route_to('crops'))->with('success', 'Crop updated successfully');
+        }
+
+        return redirect()->back()->withInput()->with('errors', $this->cropModel->errors());
     }
 }
