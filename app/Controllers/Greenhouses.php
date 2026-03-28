@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 use App\Models\Greenhouse;
 use App\Models\User;
+use App\Models\Crop;
+
 
 class Greenhouses extends BaseController
 {
@@ -113,5 +115,69 @@ class Greenhouses extends BaseController
         } else {
             return redirect()->back()->with('error', 'Failed to delete greenhouse');
         }
+    }
+
+    public function crops($id)
+    {
+        $cropModel= new Crop();
+        $greenhouse = $this->greenhouseModel->find($id);
+            $data = [
+                'title' => 'Manage Crops',
+                'heading' => 'Manage Crops in Greenhouse',
+                'breadcrumb' => 'Greenhouses > Manage Crops',
+                'greenhouse' => $greenhouse,
+                'crops' => $cropModel->findAll(),
+            ];
+            return view('greenhouses/manage_crops', $data);
+    }
+
+    public function manageCrops($id)
+    {
+        $greenhouse = $this->greenhouseModel->find($id);
+        if (!$greenhouse) throw new \CodeIgniter\Exceptions\PageNotFoundException("Greenhouse not found");
+
+        $greenhouseCrops = db_connect()
+            ->table('greenhouse_crops gc')
+            ->select('gc.*, c.name as crop_name, c.price_per_seedling')
+            ->join('crops c', 'c.crop_id = gc.crop_id')
+            ->where('gc.greenhouse_id', $id)
+            ->get()->getResultArray();
+
+        return view('greenhouses/crops', [
+            'heading'         => 'Manage Crops',
+            'greenhouse'      => $greenhouse,
+            'crops'           => model('CropModel')->findAll(),
+            'greenhouseCrops' => $greenhouseCrops,
+        ]);
+    }
+
+    public function storeCrops($id)
+    {
+        $crops = $this->request->getPost('crops');
+        if (empty($crops)) {
+            return redirect()->back()->with('error', 'Please add at least one crop.');
+        }
+
+        $db = db_connect();
+        foreach ($crops as $crop) {
+            // INSERT ... ON DUPLICATE KEY UPDATE respects the unique index
+            $db->query("
+            INSERT INTO greenhouse_crops (greenhouse_id, crop_id, quantity, planted_date)
+            VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)
+        ", [$id, $crop['crop_id'], $crop['quantity'], $crop['planted_date'] ?: null]);
+        }
+
+        return redirect()->back()->with('success', 'Crops saved successfully.');
+    }
+
+    public function destroyCrop($greenhouseId, $greenhouseCropId)
+    {
+        db_connect()->table('greenhouse_crops')
+            ->where('greenhouse_crop_id', $greenhouseCropId)
+            ->where('greenhouse_id', $greenhouseId) // safety check
+            ->delete();
+
+        return redirect()->back()->with('success', 'Crop removed from greenhouse.');
     }
 }

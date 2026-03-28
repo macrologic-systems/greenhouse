@@ -50,6 +50,9 @@ $routes->group('', ['filter' => 'auth'], static function($routes) {
     $routes->get('greenhouses', 'Greenhouses::index', ['as' => 'greenhouses']);
     $routes->get('greenhouses/create', 'Greenhouses::create', ['as' => 'greenhouses.create']);
     $routes->post('greenhouses/store', 'Greenhouses::store', ['as' => 'greenhouses.store']);
+    $routes->get('greenhouses/crops/(:num)', 'Greenhouses::crops/$1', ['as' => 'greenhouses.crops']);
+    $routes->post('greenhouses/store', 'Greenhouses::store', ['as' => 'greenhouses.crops.store']);
+
     $routes->get('greenhouses/edit/(:num)', 'Greenhouses::edit/$1', ['as' => 'greenhouses.edit']);
     $routes->put('greenhouses/update/(:num)', 'Greenhouses::update/$1', ['as' => 'greenhouses.update']);
     $routes->delete('greenhouses/delete/(:num)', 'Greenhouses::delete/$1', ['as' => 'greenhouses.delete']);
