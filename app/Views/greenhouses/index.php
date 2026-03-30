@@ -47,6 +47,8 @@
                                     <p class="text-secondary text-xs"><?= esc($greenhouse['manager_name'] ?? '-') ?></p>
                                 </td>
                                 <td class="d-flex justify-content-center gap-2 align-items-center">
+                                    <a href="<?= route_to('greenhouses.crops', $greenhouse['greenhouse_id']) ?>" class="btn btn-sm btn-success">Add Crops</a>
+
                                     <a href="<?= route_to('greenhouses.edit', $greenhouse['greenhouse_id']) ?>" class="btn btn-sm btn-info">Edit</a>
                                     <form action="<?= route_to('greenhouses.delete', $greenhouse['greenhouse_id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
                                         <?= csrf_field() ?>

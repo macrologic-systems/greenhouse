@@ -42,6 +42,10 @@
                             <label for="planted_date_input" class="form-label">Planted Date</label>
                             <input type="date" class="form-control" id="planted_date_input">
                         </div>
+                        <div class="col-md-3">
+                            <label for="ready_date_input" class="form-label">Ready Date</label>
+                            <input type="date" class="form-control" id="ready_date_input">
+                        </div>
                         <div class="col-md-2">
                             <button type="button" class="btn btn-outline-primary w-100" id="addCropBtn">
                                 <i class="fas fa-plus me-1"></i> Add

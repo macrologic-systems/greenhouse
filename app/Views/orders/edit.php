@@ -209,7 +209,7 @@
                 <td>
                     <button type="button" class="btn btn-sm btn-outline-danger"
                             onclick="removeItem(${idx})">
-                        <i class="fas fa-trash"></i>
+                        <i class="bi bi-trash-fill"></i>
                     </button>
                 </td>`;
             itemsBody.appendChild(tr);

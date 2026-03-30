@@ -62,6 +62,8 @@
                                     <p class="text-xs text-secondary "><?= $order['order_date'] ? date('M d, Y', strtotime($order['order_date'])) : '-' ?></p>
                                 </td>
                                 <td class="align-middle text-center">
+                                    <a href="<?= route_to('orders.lpo.create', $order['order_id']) ?>" class="btn btn-xs btn-success">LPO</a>
+
                                     <a href="<?= route_to('orders.edit', $order['order_id']) ?>" class="btn btn-xs btn-info">Edit</a>
                                     <form action="<?= route_to('orders.delete', $order['order_id']) ?>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
                                         <?= csrf_field() ?>

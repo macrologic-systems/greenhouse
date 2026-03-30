@@ -7,7 +7,7 @@
         </a>
     </div>
     <hr class="horizontal dark mt-0">
-    <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
+    <div class="collapse navbar-collapse  w-auto h-100" id="sidenav-collapse-main">
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'dashboard') !== false) ? 'active' : '' ?>" href="<?= route_to('dashboard') ?>">
@@ -50,12 +50,70 @@
                 </a>
             </li> -->
             <li class="nav-item">
+                <a class="nav-link <?= (strpos(current_url(), 'lpo') !== false) ? 'active' : '' ?>" href="<?= route_to('lpo') ?>">
+                    <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-receipt text-dark text-sm opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">LPOs</span>
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'greenhouses') !== false) ? 'active' : '' ?>" href="<?= route_to('greenhouses') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                         <i class="ni ni-building text-dark text-sm opacity-10"></i>
                     </div>
                     <span class="nav-link-text ms-1">Greenhouses</span>
                 </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?= (strpos(current_url(), 'germination') !== false) ? 'active' : '' ?>" href="<?= route_to('germination') ?>">
+                    <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-archive-fill text-dark text-lg opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Germination Chamber</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#teamExamples" class="nav-link collapsed" aria-controls="teamExamples" role="button" aria-expanded="false">
+                    <div class="icon icon-shape icon-sm text-center d-flex align-items-center justify-content-center">
+                        <i class="ni ni-world-2 text-dark text-sm opacity-10"></i>
+                    </div>
+                    <span class="nav-link-text ms-1">Team</span>
+                </a>
+                <div class="collapse" id="teamExamples" style="">
+                    <ul class="nav ms-4">
+                        <li class="nav-item ">
+                            <a class="nav-link " href="../../pages/team/projects.html">
+                                <span class="sidenav-mini-icon"> A </span>
+                                <span class="sidenav-normal"> All Projects </span>
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="../../pages/team/teams.html">
+                                <span class="sidenav-mini-icon"> T </span>
+                                <span class="sidenav-normal"> Teams </span>
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="../../pages/team/new-user.html">
+                                <span class="sidenav-mini-icon"> N </span>
+                                <span class="sidenav-normal"> New User </span>
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="../../pages/team/overview.html">
+                                <span class="sidenav-mini-icon"> P </span>
+                                <span class="sidenav-normal"> Profile Overview </span>
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="../../pages/team/reports.html">
+                                <span class="sidenav-mini-icon"> R </span>
+                                <span class="sidenav-normal"> Reports </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'crops') !== false) ? 'active' : '' ?>" href="<?= route_to('crops') ?>">
@@ -146,7 +204,7 @@
 
 
         <?php endif; ?>
-    <hr class="horizontal dark my-2">
+        <hr class="horizontal dark my-2">
 
     </div>
 </aside>

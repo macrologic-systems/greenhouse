@@ -146,7 +146,7 @@ CREATE TABLE `orders` (
 CREATE TABLE `order_items` (
   `order_item_id` bigint(20) UNSIGNED NOT NULL,
   `order_id` bigint(20) UNSIGNED NOT NULL,
-  `tray_id` bigint(20) UNSIGNED NOT NULL,
+  `crop_id` bigint(20) UNSIGNED NOT NULL,
   `quantity` int(11) NOT NULL,
   `price_per_unit` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

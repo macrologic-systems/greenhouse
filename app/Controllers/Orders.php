@@ -58,44 +58,93 @@ class Orders extends BaseController
 
     public function store()
     {
-        $formData = [
-            'customer_id' => $this->request->getPost('customer_id'),
-            'total_amount' => $this->request->getPost('total_amount'),
-            'status'       => $this->request->getPost('status'),
-            'created_by'   => session()->get('user_id'),
-        ];
+        $request = service('request');
 
-        $items = $this->request->getPost('items'); // array from form
+        log_message('debug', 'Received order store request: ' . json_encode($request->getPost()));
 
-        // Validate at least one item exists
-        if (empty($items)) {
+        $customerId   = $request->getPost('customer_id');
+        $status       = $request->getPost('status');
+        $postedItems  = $request->getPost('items');   // array
+        $totalAmount  = 0;
+
+        // Ensure at least one item exists
+        if (empty($postedItems) || !is_array($postedItems)) {
             return redirect()->back()->withInput()->with('error', 'Please add at least one crop to the order.');
         }
 
-        $db = \Config\Database::connect();
-        $db->transStart();
+        // Validate items structure and compute server-side total
+        $cleanItems = [];
 
-        $orderId = $this->orderModel->insert($formData, true); // true = return insert ID
-
-        if ($orderId) {
-            $orderItemModel = new OrderItem();
-            foreach ($items as $item) {
-                $orderItemModel->insert([
-                    'order_id'       => $orderId,
-                    'crop_id'        => $item['crop_id'],
-                    'quantity'       => $item['seedlings'],
-                    'price_per_unit' => $item['price'],
-                ]);
+        foreach ($postedItems as $item) {
+            if (
+                empty($item['crop_id']) ||
+                empty($item['seedlings']) ||
+                empty($item['price'])
+            ) {
+                return redirect()->back()->withInput()->with('error', 'Invalid order item detected.');
             }
+
+            $cropId    = (int)$item['crop_id'];
+            $qty       = (int)$item['seedlings'];
+            $unitPrice = (float)$item['price'];
+
+            if ($qty <= 0 || $unitPrice < 0) {
+                return redirect()->back()->withInput()->with('error', 'Quantity or price is invalid.');
+            }
+
+            $subtotal = $qty * $unitPrice;
+            $totalAmount += $subtotal;
+
+            $cleanItems[] = [
+                'crop_id'        => $cropId,
+                'quantity'       => $qty,
+                'price_per_unit' => $unitPrice,
+            ];
         }
 
-        $db->transComplete();
+        $db = db_connect();
+        $db->transBegin();
 
-        if ($db->transStatus() === false) {
+        try {
+
+            $formData = [
+                'customer_id'  => $customerId,
+                'total_amount' => $totalAmount,
+                'status'       => $status,
+                'created_by'   => session()->get('user_id'),
+            ];
+            // --- Insert Order ---
+            $orderId = $this->orderModel->insert($formData, true);
+
+            if (!$orderId) {
+                dd(
+                    'ORDER INSERT FAILED',
+                    $this->orderModel->errors(),
+                    $db->error(),
+                    $formData
+                );
+            }
+
+
+            $orderItemModel = new OrderItem();
+
+            foreach ($cleanItems as $row) {
+                $row['order_id'] = $orderId;
+
+                if (!$orderItemModel->insert($row)) {
+                    throw new \Exception("Failed to insert order item");
+                }
+            }
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Order save failed: ' . $e->getMessage());
+
             return redirect()->back()->withInput()->with('error', 'Failed to save order. Please try again.');
         }
 
-        return redirect()->to(route_to('orders'))->with('success', 'Order added successfully');
+        return redirect()->to(route_to('orders'))->with('success', 'Order created successfully.');
     }
 
     public function edit($id)
@@ -107,13 +156,13 @@ class Orders extends BaseController
 
         $orderItemModel = new OrderItem();
         $orderItems = $orderItemModel
-            ->select('order_items.*, crops.name as crop_name')
+            ->select('order_items.*, crops.crop_name as crop_name')
             ->join('crops', 'crops.crop_id = order_items.crop_id')
             ->where('order_id', $id)
             ->findAll();
 
         $customers = $this->customerModel->findAll();
-        $crops     = model('CropModel')->findAll(); // pass crops for the selector
+        $crops     = $this->cropModel->findAll(); // pass crops for the selector
 
         $data = [
             'title'      => 'Edit Order',
@@ -192,5 +241,154 @@ class Orders extends BaseController
         } else {
             return redirect()->back()->with('error', 'Failed to delete order');
         }
+    }
+
+    public function createLpo($orderId)
+    {
+        $order = $this->orderModel->find($orderId);
+        if (!$order) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Order not found");
+        }
+
+        $lpoModel = new \App\Models\Lpo();
+        $data = [
+            'title'      => 'Raise LPO',
+            'heading'    => 'Raise LPO for Order #' . $orderId,
+            'breadcrumb' => 'LPO',
+            'order'      => $order,
+            'orderItems' => $this->orderItemModel
+                ->select('order_items.*, crops.crop_name as crop_name')
+                ->join('crops', 'crops.crop_id = order_items.crop_id')
+                ->where('order_id', $orderId)
+                ->findAll(),
+        ];
+
+        return view('orders/lpo_create', $data);
+    }
+    public function storeLpo($orderId)
+    {
+        $items = $this->request->getPost('items');
+
+        if (empty($items)) {
+            return redirect()->back()->withInput()->with('error', 'Please add at least one item to the LPO.');
+        }
+
+        // Calculate total from items
+        $total = array_reduce(
+            $items,
+            fn($carry, $item) =>
+            $carry + ($item['quantity'] * $item['unit_cost']),
+            0
+        );
+
+        $db = \Config\Database::connect();
+        $db->transStart();
+
+        $lpoModel  = new \App\Models\Lpo();
+        $lpoItemModel = new \App\Models\LpoItem();
+
+        $lpoId = $lpoModel->insert([
+            'order_id'    => $orderId,
+            'lpo_number'  => $this->request->getPost('lpo_number'),
+            'type'        => $this->request->getPost('type'),
+            'supplier'    => $this->request->getPost('supplier'),
+            'amount'      => $total,
+            'status'      => 'draft',
+            'issued_date' => $this->request->getPost('issued_date'),
+            'created_by'  => session()->get('user_id'),
+        ], true);
+
+        foreach ($items as $item) {
+            $lpoItemModel->insert([
+                'lpo_id'    => $lpoId,
+                'crop_id'   => $item['crop_id'],
+                'quantity'  => $item['quantity'],
+                'unit_cost' => $item['unit_cost'],
+            ]);
+        }
+
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            return redirect()->back()->withInput()->with('error', 'Failed to save LPO. Please try again.');
+        }
+
+        return redirect()->to(route_to('orders'))->with('success', 'LPO raised successfully');
+    }
+
+    public function editLpo($lpoId)
+    {
+        $lpoModel     = new \App\Models\Lpo();
+        $lpoItemModel = new \App\Models\LpoItem();
+
+        $lpo = $lpoModel->find($lpoId);
+        if (!$lpo) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("LPO not found");
+        }
+
+        return view('orders/lpo_edit', [
+            'title'      => 'Edit LPO',
+            'heading'    => 'Edit LPO #' . $lpo['lpo_number'],
+            'breadcrumb' => 'Edit LPO',
+            'lpo'        => $lpo,
+            'lpoItems'   => $lpoItemModel->getByLpo($lpoId),
+            'crops'      => $this->cropModel->findAll(),
+        ]);
+    }
+
+    public function updateLpo($lpoId)
+    {
+        $lpoModel     = new \App\Models\Lpo();
+        $lpoItemModel = new \App\Models\LpoItem();
+
+        $lpo = $lpoModel->find($lpoId);
+        if (!$lpo) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("LPO not found");
+        }
+
+        $items = $this->request->getPost('items');
+
+        if (empty($items)) {
+            return redirect()->back()->withInput()->with('error', 'Please add at least one item to the LPO.');
+        }
+
+        $total = array_reduce(
+            $items,
+            fn($carry, $item) =>
+            $carry + ($item['quantity'] * $item['unit_cost']),
+            0
+        );
+
+        $db = \Config\Database::connect();
+        $db->transStart();
+
+        $lpoModel->update($lpoId, [
+            'lpo_number'  => $this->request->getPost('lpo_number'),
+            'type'        => $this->request->getPost('type'),
+            'supplier'    => $this->request->getPost('supplier'),
+            'amount'      => $total,
+            'status'      => $this->request->getPost('status'),
+            'issued_date' => $this->request->getPost('issued_date'),
+        ]);
+
+        // Replace items
+        $lpoItemModel->where('lpo_id', $lpoId)->delete();
+
+        foreach ($items as $item) {
+            $lpoItemModel->insert([
+                'lpo_id'    => $lpoId,
+                'crop_id'   => $item['crop_id'],
+                'quantity'  => $item['quantity'],
+                'unit_cost' => $item['unit_cost'],
+            ]);
+        }
+
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            return redirect()->back()->withInput()->with('error', 'Failed to update LPO. Please try again.');
+        }
+
+        return redirect()->to(route_to('orders'))->with('success', 'LPO updated successfully');
     }
 }

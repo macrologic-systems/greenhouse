@@ -38,11 +38,11 @@
 
 <body class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-dark position-absolute w-100"></div>
-    
+
     <!-- Sidebar -->
     <?= view('partials/sidebar') ?>
     <!-- End Sidebar -->
-    
+
     <main class="main-content position-relative border-radius-lg ">
         <!-- Navbar -->
         <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl " id="navbarBlur" data-scroll="false">
@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <ul class="navbar-nav  justify-content-end">
-                        
+
                         <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
                             <a href="javascript:;" class="nav-link text-white p-0" id="iconNavbarSidenav">
                                 <div class="sidenav-toggler-inner">
@@ -107,18 +107,18 @@
             </div>
         </nav>
         <!-- End Navbar -->
-        
+
         <!-- Page Content -->
         <div class="container-fluid py-4">
             <?= $this->renderSection('content') ?>
         </div>
         <!-- End Page Content -->
-        
+
         <!-- Footer -->
         <?= view('partials/footer') ?>
         <!-- End Footer -->
     </main>
-    
+
     <!--   Core JS Files   -->
     <script src="<?= base_url('assets/js/core/popper.min.js') ?>"></script>
     <script src="<?= base_url('assets/js/core/bootstrap.min.js') ?>"></script>

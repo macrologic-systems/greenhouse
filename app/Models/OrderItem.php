@@ -11,7 +11,7 @@ class OrderItem extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['order_id', 'tray_id', 'quantity', 'price_per_unit'];
+    protected $allowedFields = ['order_id', 'crop_id', 'quantity', 'price_per_unit'];
 
     protected bool $allowEmptyInserts = false;
 
@@ -21,7 +21,7 @@ class OrderItem extends Model
     // Validation
     protected $validationRules = [
         'order_id' => 'required|numeric',
-        'tray_id' => 'required|numeric',
+        'crop_id' => 'required|numeric',
         'quantity' => 'required|numeric',
         'price_per_unit' => 'required|decimal',
     ];

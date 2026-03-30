@@ -18,7 +18,7 @@ $routes->post('save-password', 'Auth::save_password', ['as' => 'auth.save_passwo
 $routes->get('logout', 'Auth::logout', ['as' => 'auth.logout']);
 
 // Protected Routes (Require Authentication)
-$routes->group('', ['filter' => 'auth'], static function($routes) {
+$routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/', 'Dashboard::index');
     $routes->get('dashboard', 'Dashboard::index', ['as' => 'dashboard']);
 
@@ -45,6 +45,11 @@ $routes->group('', ['filter' => 'auth'], static function($routes) {
     $routes->get('orders/edit/(:num)', 'Orders::edit/$1', ['as' => 'orders.edit']);
     $routes->put('orders/update/(:num)', 'Orders::update/$1', ['as' => 'orders.update']);
     $routes->delete('orders/delete/(:num)', 'Orders::delete/$1', ['as' => 'orders.delete']);
+
+    $routes->get('orders/(:num)/lpo/create',  'Orders::createLpo/$1',  ['as' => 'orders.lpo.create']);
+    $routes->post('orders/(:num)/lpo/store',  'Orders::storeLpo/$1',   ['as' => 'orders.lpo.store']);
+    $routes->get('orders/lpo/(:num)/edit',    'Orders::editLpo/$1',   ['as' => 'orders.lpo.edit']);
+    $routes->post('orders/lpo/(:num)/update', 'Orders::updateLpo/$1', ['as' => 'orders.lpo.update']);
 
     // Greenhouses Routes
     $routes->get('greenhouses', 'Greenhouses::index', ['as' => 'greenhouses']);

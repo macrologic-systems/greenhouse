@@ -16,7 +16,7 @@
                     <div class="mb-3">
                         <label for="customer_id" class="form-label">Customer <span class="text-danger">*</span></label>
                         <select class="form-select <?= (session('errors.customer_id')) ? 'is-invalid' : '' ?>"
-                                id="customer_id" name="customer_id" required>
+                            id="customer_id" name="customer_id" required>
                             <option value="">Select a customer</option>
                             <?php foreach ($customers as $customer): ?>
                                 <option value="<?= $customer['customer_id'] ?>" <?= old('customer_id') == $customer['customer_id'] ? 'selected' : '' ?>>
@@ -33,7 +33,7 @@
                     <div class="mb-3">
                         <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
                         <select class="form-select <?= (session('errors.status')) ? 'is-invalid' : '' ?>"
-                                id="status" name="status" required>
+                            id="status" name="status" required>
                             <option value="">Select status</option>
                             <?php foreach ($statuses as $key => $label): ?>
                                 <option value="<?= $key ?>" <?= old('status') == $key ? 'selected' : '' ?>>
@@ -57,8 +57,8 @@
                                 <option value="">Select a crop</option>
                                 <?php foreach ($crops as $crop): ?>
                                     <option value="<?= $crop['crop_id'] ?>"
-                                            data-name="<?= esc($crop['crop_name']) ?>"
-                                            data-price="<?= $crop['price_per_seedling'] ?>">
+                                        data-name="<?= esc($crop['crop_name']) ?>"
+                                        data-price="<?= $crop['price_per_seedling'] ?>">
                                         <?= esc($crop['crop_name']) ?> — KSh <?= number_format($crop['price_per_seedling'], 2) ?>/seedling
                                     </option>
                                 <?php endforeach; ?>
@@ -106,8 +106,8 @@
                     <div class="mb-3">
                         <label for="total_amount" class="form-label">Total Amount (KSh) <span class="text-danger">*</span></label>
                         <input type="number" class="form-control <?= (session('errors.total_amount')) ? 'is-invalid' : '' ?>"
-                               id="total_amount" name="total_amount" value="<?= old('total_amount', '0.00') ?>"
-                               step="0.01" min="0" required readonly>
+                            id="total_amount" name="total_amount" value="<?= old('total_amount', '0.00') ?>"
+                            step="0.01" min="0" required readonly>
                         <?php if (session('errors.total_amount')): ?>
                             <div class="invalid-feedback"><?= session('errors.total_amount') ?></div>
                         <?php endif; ?>
@@ -125,22 +125,22 @@
 </div>
 
 <script>
-    (function () {
+    (function() {
         // State: array of { crop_id, name, seedlings, price }
         const items = [];
 
-        const cropSelect     = document.getElementById('crop_select');
+        const cropSelect = document.getElementById('crop_select');
         const seedlingsInput = document.getElementById('seedlings_input');
-        const addItemBtn     = document.getElementById('addItemBtn');
-        const itemsBody      = document.getElementById('itemsBody');
-        const tableWrapper   = document.getElementById('itemsTableWrapper');
-        const grandTotalEl   = document.getElementById('grandTotal');
-        const totalAmountEl  = document.getElementById('total_amount');
-        const hiddenItems    = document.getElementById('hiddenItems');
-        const submitBtn      = document.getElementById('submitBtn');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const itemsBody = document.getElementById('itemsBody');
+        const tableWrapper = document.getElementById('itemsTableWrapper');
+        const grandTotalEl = document.getElementById('grandTotal');
+        const totalAmountEl = document.getElementById('total_amount');
+        const hiddenItems = document.getElementById('hiddenItems');
+        const submitBtn = document.getElementById('submitBtn');
 
-        addItemBtn.addEventListener('click', function () {
-            const opt      = cropSelect.options[cropSelect.selectedIndex];
+        addItemBtn.addEventListener('click', function() {
+            const opt = cropSelect.options[cropSelect.selectedIndex];
             const seedlings = parseInt(seedlingsInput.value, 10);
 
             if (!opt.value) {
@@ -156,19 +156,24 @@
             seedlingsInput.classList.remove('is-invalid');
 
             const cropId = opt.value;
-            const name   = opt.dataset.name;
-            const price  = parseFloat(opt.dataset.price);
+            const name = opt.dataset.name;
+            const price = parseFloat(opt.dataset.price);
 
             // Check if crop already in list — update quantity instead
             const existing = items.find(i => i.crop_id === cropId);
             if (existing) {
                 existing.seedlings += seedlings;
             } else {
-                items.push({ crop_id: cropId, name, seedlings, price });
+                items.push({
+                    crop_id: cropId,
+                    name,
+                    seedlings,
+                    price
+                });
             }
 
             renderTable();
-            cropSelect.value     = '';
+            cropSelect.value = '';
             seedlingsInput.value = '';
         });
 
@@ -195,7 +200,8 @@
                     <td>
                         <button type="button" class="btn btn-sm btn-outline-danger"
                                 onclick="removeItem(${idx})">
-                            <i class="fas fa-trash"></i>
+                            <i class="bi bi-trash-fill"></i>
+
                         </button>
                     </td>`;
                 itemsBody.appendChild(tr);
@@ -208,18 +214,18 @@
                 `;
             });
 
-            grandTotalEl.textContent  = total.toFixed(2);
-            totalAmountEl.value       = total.toFixed(2);
+            grandTotalEl.textContent = total.toFixed(2);
+            totalAmountEl.value = total.toFixed(2);
             tableWrapper.style.display = items.length ? '' : 'none';
         }
 
         // Exposed globally for inline handlers
-        window.removeItem = function (idx) {
+        window.removeItem = function(idx) {
             items.splice(idx, 1);
             renderTable();
         };
 
-        window.updateSeedlings = function (idx, val) {
+        window.updateSeedlings = function(idx, val) {
             const v = parseInt(val, 10);
             if (v > 0) {
                 items[idx].seedlings = v;
@@ -228,7 +234,7 @@
         };
 
         // Prevent submission if no items
-        document.getElementById('orderForm').addEventListener('submit', function (e) {
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
             if (items.length === 0) {
                 e.preventDefault();
                 alert('Please add at least one crop to the order.');
