@@ -48,6 +48,7 @@ class Customers extends BaseController
             // $sms = new Notifications();
             // $sms->sendSMS($formData['phone'], "Hello " . $formData['name'] . ", welcome to our greenhouse management system!");
 
+            log_activity('Customer created: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('customers'))->with('success', 'Customer added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->customerModel->errors());
@@ -85,6 +86,8 @@ class Customers extends BaseController
         ];
 
         if ($this->customerModel->update($id, $formData)) {
+
+            log_activity('Customer updated: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('customers'))->with('success', 'Customer updated successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->customerModel->errors());
@@ -99,6 +102,7 @@ class Customers extends BaseController
         }
 
         if ($this->customerModel->delete($id)) {
+            log_activity('Customer deleted: ' . $customer['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('customers'))->with('success', 'Customer deleted successfully');
         } else {
             return redirect()->back()->with('error', 'Failed to delete customer');

@@ -67,8 +67,10 @@ class Crops extends BaseController
         ];
 
         if ($this->cropModel->insert($formData)) {
+            log_activity('Crop added: ' . $formData['crop_name'] . 'by :' . session('username'));
             return redirect()->to(route_to('crops'))->with('success', 'Crop added successfully');
         }
+
 
         return redirect()->back()->withInput()->with('errors', $this->cropModel->errors());
     }
@@ -88,6 +90,7 @@ class Crops extends BaseController
         ];
 
         if ($this->cropModel->update($id, $formData)) {
+            log_activity('Crop updated: ' . $formData['crop_name'] . 'by :' . session('username'));
             return redirect()->to(route_to('crops'))->with('success', 'Crop updated successfully');
         }
 

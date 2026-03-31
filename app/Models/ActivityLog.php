@@ -19,7 +19,7 @@ class ActivityLog extends Model
     protected $useTimestamps = true;
     protected $dateFormat = 'datetime';
     protected $createdField = 'timestamp';
-    protected $updatedField = null;
+    protected $updatedField = '';
     protected $deletedField = null;
 
     // Validation

@@ -144,6 +144,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to save order. Please try again.');
         }
 
+        log_activity('Order created: ID ' . $orderId . ' by :' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'Order created successfully.');
     }
 
@@ -226,6 +227,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to update order. Please try again.');
         }
 
+        log_activity('Order updated: ID ' . $id . ' by :' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'Order updated successfully');
     }
 
@@ -313,6 +315,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to save LPO. Please try again.');
         }
 
+        log_activity('LPO raised: ID ' . $lpoId . ' for Order ID ' . $orderId . ' by :' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'LPO raised successfully');
     }
 
@@ -389,6 +392,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to update LPO. Please try again.');
         }
 
+        log_activity('LPO updated: ID ' . $lpoId . ' for Order ID ' . $lpo['order_id'] . ' by :' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'LPO updated successfully');
     }
 }

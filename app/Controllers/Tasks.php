@@ -64,6 +64,7 @@ class Tasks extends BaseController
         ];
 
         if ($this->taskModel->insert($formData)) {
+            log_activity('Task created: ' . $formData['title'] . ' by :' . session('username'));
             return redirect()->to(route_to('tasks'))->with('success', 'Task added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->taskModel->errors());
@@ -109,6 +110,7 @@ class Tasks extends BaseController
         log_message('debug', 'Updating task ID: ' . $id . ' | Data: ' . print_r($formData, true));
 
         if ($this->taskModel->update($id, $formData)) {
+            log_activity('Task updated: ' . $formData['title'] . ' by :' . session('username'));
             return redirect()->to(route_to('tasks'))->with('success', 'Task updated successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->taskModel->errors());
@@ -123,6 +125,7 @@ class Tasks extends BaseController
         }
 
         if ($this->taskModel->delete($id)) {
+            log_activity('Task deleted: ' . $task['title'] . ' by :' . session('username'));
             return redirect()->to(route_to('tasks'))->with('success', 'Task deleted successfully');
         } else {
             return redirect()->back()->with('error', 'Failed to delete task');

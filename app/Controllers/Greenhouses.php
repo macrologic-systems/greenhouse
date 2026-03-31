@@ -58,6 +58,7 @@ class Greenhouses extends BaseController
         ];
 
         if ($this->greenhouseModel->insert($formData)) {
+            log_activity('Greenhouse created: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('greenhouses'))->with('success', 'Greenhouse added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->greenhouseModel->errors());
@@ -97,6 +98,7 @@ class Greenhouses extends BaseController
         ];
 
         if ($this->greenhouseModel->update($id, $formData)) {
+            log_activity('Greenhouse updated: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('greenhouses'))->with('success', 'Greenhouse updated successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->greenhouseModel->errors());
@@ -111,6 +113,7 @@ class Greenhouses extends BaseController
         }
 
         if ($this->greenhouseModel->delete($id)) {
+            log_activity('Greenhouse deleted: ' . $greenhouse['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('greenhouses'))->with('success', 'Greenhouse deleted successfully');
         } else {
             return redirect()->back()->with('error', 'Failed to delete greenhouse');

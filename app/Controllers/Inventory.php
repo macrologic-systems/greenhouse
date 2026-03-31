@@ -45,6 +45,7 @@ class Inventory extends BaseController
         ];
 
         if ($this->inventoryModel->insert($formData)) {
+            log_activity('Inventory item created: ' . $formData['item_name'] . ' by :' . session('username'));
             return redirect()->to(route_to('inventory'))->with('success', 'Inventory item added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->inventoryModel->errors());
@@ -81,6 +82,7 @@ class Inventory extends BaseController
         ];
 
         if ($this->inventoryModel->update($id, $formData)) {
+            log_activity('Inventory item updated: ' . $formData['item_name'] . ' by :' . session('username'));
             return redirect()->to(route_to('inventory'))->with('success', 'Inventory item updated successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->inventoryModel->errors());
@@ -95,6 +97,7 @@ class Inventory extends BaseController
         }
 
         if ($this->inventoryModel->delete($id)) {
+            log_activity('Inventory item deleted: ' . $item['item_name'] . ' by :' . session('username'));
             return redirect()->to(route_to('inventory'))->with('success', 'Inventory item deleted successfully');
         } else {
             return redirect()->back()->with('error', 'Failed to delete item');

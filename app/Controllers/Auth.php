@@ -55,7 +55,7 @@ class Auth extends BaseController
             'role' => $user['role'],
             'isLoggedIn' => true,
         ]);
-
+        log_activity('User logged in: ' . $user['username']);
         return redirect()->to(route_to('dashboard'))->with('success', 'Welcome ' . $user['name']);
     }
 
@@ -203,6 +203,7 @@ class Auth extends BaseController
 
             // Clear session
             session()->remove(['otp_user_id', 'otp_verified', 'otp_phone']);
+            log_activity('User reset password: ' . $this->userModel->find($userId)['username']);
 
             return redirect()->to(route_to('auth.login'))
                             ->with('success', 'Password reset successfully. Please login with your new password');

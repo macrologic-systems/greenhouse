@@ -48,6 +48,7 @@ class Users extends BaseController
         ];
 
         if ($this->userModel->insert($formData)) {
+            log_activity('User created: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('users'))->with('success', 'User added successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->userModel->errors());
@@ -92,6 +93,7 @@ class Users extends BaseController
         }
 
         if ($this->userModel->update($id, $formData)) {
+            log_activity('User updated: ' . $formData['name'] . ' by :' . session('username'));
             return redirect()->to(route_to('users'))->with('success', 'User updated successfully');
         } else {
             return redirect()->back()->withInput()->with('errors', $this->userModel->errors());
