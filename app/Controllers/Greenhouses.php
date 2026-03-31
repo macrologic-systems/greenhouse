@@ -122,36 +122,113 @@ class Greenhouses extends BaseController
 
     public function crops($id)
     {
-        $cropModel= new Crop();
+        $cropModel = new Crop();
         $greenhouse = $this->greenhouseModel->find($id);
-            $data = [
-                'title' => 'Manage Crops',
-                'heading' => 'Manage Crops in Greenhouse',
-                'breadcrumb' => 'Greenhouses > Manage Crops',
-                'greenhouse' => $greenhouse,
-                'crops' => $cropModel->findAll(),
-            ];
-            return view('greenhouses/manage_crops', $data);
+        $data = [
+            'title' => 'Manage Crops',
+            'heading' => 'Manage Crops in Greenhouse',
+            'breadcrumb' => 'Greenhouses > Manage Crops',
+            'greenhouse' => $greenhouse,
+            'crops' => $cropModel->findAll(),
+        ];
+        return view('greenhouses/manage_crops', $data);
     }
 
     public function manageCrops($id)
     {
         $greenhouse = $this->greenhouseModel->find($id);
-        if (!$greenhouse) throw new \CodeIgniter\Exceptions\PageNotFoundException("Greenhouse not found");
+        if (!$greenhouse) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Greenhouse not found");
+        }
 
-        $greenhouseCrops = db_connect()
-            ->table('greenhouse_crops gc')
-            ->select('gc.*, c.name as crop_name, c.price_per_seedling')
-            ->join('crops c', 'c.crop_id = gc.crop_id')
-            ->where('gc.greenhouse_id', $id)
-            ->get()->getResultArray();
+        $orderItemModel = new \App\Models\OrderItem();
 
-        return view('greenhouses/crops', [
-            'heading'         => 'Manage Crops',
+        $data = [
+            'title'           => 'Greenhouse — ' . $greenhouse['name'],
+            'heading'         => $greenhouse['name'],
+            'breadcrumb'      => 'Manage Crops',
             'greenhouse'      => $greenhouse,
-            'crops'           => model('CropModel')->findAll(),
-            'greenhouseCrops' => $greenhouseCrops,
-        ]);
+            // Items already assigned to this greenhouse
+            'assignedItems'   => $orderItemModel->getByGreenhouse($id),
+            // Order items in greenhouse/ready/completed status not yet assigned anywhere
+            'unassignedItems' => $orderItemModel->getUnassigned(),
+        ];
+
+        return view('greenhouses/crops', $data);
+    }
+
+    public function assignOrderItem($greenhouseId)
+    {
+        $greenhouse = $this->greenhouseModel->find($greenhouseId);
+        if (!$greenhouse) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Greenhouse not found");
+        }
+
+        $orderItemIds = $this->request->getPost('order_item_ids');
+
+        if (empty($orderItemIds)) {
+            return redirect()->back()->with('error', 'Please select at least one crop to assign.');
+        }
+
+        $orderItemModel = new \App\Models\OrderItem();
+
+        foreach ($orderItemIds as $itemId) {
+            $orderItemModel->update($itemId, ['greenhouse_id' => $greenhouseId]);
+        }
+
+        // Advance each affected order's status
+        $ordersController = new \App\Controllers\Orders();
+        $affectedOrderIds = array_unique(array_column(
+            $orderItemModel->select('order_id')->whereIn('order_item_id', $orderItemIds)->findAll(),
+            'order_id'
+        ));
+
+        foreach ($affectedOrderIds as $orderId) {
+            $ordersController->advanceStatus($orderId, 'greenhouse');
+        }
+
+        return redirect()->back()->with('success', 'Crops assigned to greenhouse successfully');
+    }
+
+    public function unassignOrderItem($greenhouseId, $orderItemId)
+    {
+        $orderItemModel = new \App\Models\OrderItem();
+        $orderItemModel->update($orderItemId, ['greenhouse_id' => null]);
+
+        return redirect()->back()->with('success', 'Crop removed from greenhouse');
+    }
+
+
+    public function show($id)
+    {
+        $greenhouse = $this->greenhouseModel->find($id);
+        if (!$greenhouse) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Greenhouse not found");
+        }
+
+        $orderItemModel = new \App\Models\OrderItem();
+
+        // Summary counts
+        $assignedItems = $orderItemModel->getByGreenhouse($id);
+        $totalSeedlings = array_sum(array_column($assignedItems, 'quantity'));
+        $totalCrops     = count(array_unique(array_column($assignedItems, 'crop_id')));
+        $totalCustomers = count(array_unique(array_column($assignedItems, 'customer_name')));
+
+        $data = [
+            'title'          => $greenhouse['name'],
+            'heading'        => $greenhouse['name'],
+            'breadcrumb'     => 'View Greenhouse',
+            'greenhouse'     => $greenhouse,
+            'assignedItems'  => $assignedItems,
+            'totalSeedlings' => $totalSeedlings,
+            'totalCrops'     => $totalCrops,
+            'totalCustomers' => $totalCustomers,
+            'manager'        => $greenhouse['manager_id']
+                ? $this->userModel->find($greenhouse['manager_id'])
+                : null,
+        ];
+
+        return view('greenhouses/view', $data);
     }
 
     public function storeCrops($id)

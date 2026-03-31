@@ -59,8 +59,19 @@ class Greenhouse extends Model
     public function getManager()
     {
         return $this->select('greenhouses.*, users.name as manager_name, users.email as manager_email')
-                    ->join('users', 'users.user_id = greenhouses.manager_id', 'left')
-                    ->asArray()
-                    ->first();
+            ->join('users', 'users.user_id = greenhouses.manager_id', 'left')
+            ->asArray()
+            ->first();
+    }
+
+    public function getByGreenhouse(int $greenhouseId): array
+    {
+        return $this->select('order_items.*, crops.crop_name, orders.order_date, orders.status, customers.name as customer_name')
+            ->join('crops',     'crops.crop_id = order_items.crop_id')
+            ->join('orders',    'orders.order_id = order_items.order_id')
+            ->join('customers', 'customers.customer_id = orders.customer_id')
+            ->where('order_items.greenhouse_id', $greenhouseId)
+            ->orderBy('orders.order_date', 'ASC')
+            ->findAll();
     }
 }

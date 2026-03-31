@@ -35,7 +35,10 @@
                         <?php foreach ($greenhouses as $greenhouse): ?>
                             <tr>
                                 <td class="ps-2">
-                                    <p class="text-xs font-weight-bold ps-3"><?= esc($greenhouse['name']) ?></p>
+                                    <a href="<?= route_to('greenhouses.show', $greenhouse['greenhouse_id']) ?>">
+                                        <p class="text-sm font-weight-bold ps-3 text-primary"><?= esc($greenhouse['name']) ?></p>
+                                    </a>
+                                    
                                 </td>
                                 <td class="align-middle text-center">
                                     <p class="text-secondary text-xs"><?= esc($greenhouse['location'] ?? '-') ?></p>

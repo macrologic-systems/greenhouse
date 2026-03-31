@@ -41,6 +41,27 @@ class Orders extends BaseController
         return view('orders/index', $data);
     }
 
+    // A shared method or constant you can reuse across Orders, Sowings controllers
+    public static function statuses(): array
+    {
+        return [
+            'pending'        => 'Pending',
+            'paid'           => 'Paid',
+            'seeds_procured' => 'Seeds Procured',
+            'sowing'         => 'Sowing',
+            'germination'    => 'In Germination',
+            'greenhouse'     => 'In Greenhouse',
+            'ready'          => 'Ready for Delivery',
+            'completed'      => 'Completed',
+            'cancelled'      => 'Cancelled',
+        ];
+    }
+
+    public function advanceStatus(int $orderId, string $status): void
+    {
+        $this->orderModel->update($orderId, ['status' => $status]);
+    }
+
     public function create()
     {
         $customers = $this->customerModel->findAll();
@@ -51,7 +72,7 @@ class Orders extends BaseController
             'breadcrumb' => 'Add Order',
             'customers' => $customers,
             'crops' => $crops,
-            'statuses' => ['pending' => 'Pending', 'paid' => 'Paid', 'cancelled' => 'Cancelled', 'completed' => 'Completed'],
+            'statuses' => Orders::statuses(),
         ];
         return view('orders/create', $data);
     }
@@ -60,7 +81,7 @@ class Orders extends BaseController
     {
         $request = service('request');
 
-        log_message('debug', 'Received order store request: ' . json_encode($request->getPost()));
+        // log_message('debug', 'Received order store request: ' . json_encode($request->getPost()));
 
         $customerId   = $request->getPost('customer_id');
         $status       = $request->getPost('status');
@@ -144,7 +165,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to save order. Please try again.');
         }
 
-        log_activity('Order created: ID ' . $orderId . ' by :' . session('username'));
+        log_activity('Order created: ID ' . $orderId . ' by: ' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'Order created successfully.');
     }
 
@@ -173,12 +194,7 @@ class Orders extends BaseController
             'orderItems' => $orderItems,
             'customers'  => $customers,
             'crops'      => $crops,
-            'statuses'   => [
-                'pending'   => 'Pending',
-                'paid'      => 'Paid',
-                'cancelled' => 'Cancelled',
-                'completed' => 'Completed',
-            ],
+            'statuses' => Orders::statuses(),
         ];
 
         return view('orders/edit', $data);
@@ -227,7 +243,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to update order. Please try again.');
         }
 
-        log_activity('Order updated: ID ' . $id . ' by :' . session('username'));
+        log_activity('Order updated: ID ' . $id . ' by: ' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'Order updated successfully');
     }
 
@@ -315,7 +331,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to save LPO. Please try again.');
         }
 
-        log_activity('LPO raised: ID ' . $lpoId . ' for Order ID ' . $orderId . ' by :' . session('username'));
+        log_activity('LPO raised: ID ' . $lpoId . ' for Order ID ' . $orderId . ' by: ' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'LPO raised successfully');
     }
 
@@ -392,7 +408,7 @@ class Orders extends BaseController
             return redirect()->back()->withInput()->with('error', 'Failed to update LPO. Please try again.');
         }
 
-        log_activity('LPO updated: ID ' . $lpoId . ' for Order ID ' . $lpo['order_id'] . ' by :' . session('username'));
+        log_activity('LPO updated: ID ' . $lpoId . ' for Order ID ' . $lpo['order_id'] . ' by: ' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'LPO updated successfully');
     }
 }

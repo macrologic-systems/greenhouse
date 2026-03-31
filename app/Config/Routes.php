@@ -61,6 +61,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('greenhouses/edit/(:num)', 'Greenhouses::edit/$1', ['as' => 'greenhouses.edit']);
     $routes->put('greenhouses/update/(:num)', 'Greenhouses::update/$1', ['as' => 'greenhouses.update']);
     $routes->delete('greenhouses/delete/(:num)', 'Greenhouses::delete/$1', ['as' => 'greenhouses.delete']);
+    $routes->post('greenhouses/(:num)/crops/assign', 'Greenhouses::assignOrderItem/$1', ['as' => 'greenhouses.crops.assign']);
+    $routes->get('greenhouses/(:num)/crops/(:num)/unassign', 'Greenhouses::unassignOrderItem/$1/$2', ['as' => 'greenhouses.crops.unassign']);
+    $routes->get('greenhouses/(:num)', 'Greenhouses::show/$1', ['as' => 'greenhouses.show']);
 
     // Crops Routes
     $routes->get('crops', 'Crops::index', ['as' => 'crops']);
@@ -88,4 +91,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('users/edit/(:num)', 'Users::edit/$1', ['as' => 'users.edit']);
     $routes->post('users/update/(:num)', 'Users::update/$1', ['as' => 'users.update']);
     $routes->delete('users/delete/(:num)', 'Users::delete/$1', ['as' => 'users.delete']);
+
+    // Activity Logs
+    $routes->get('activity', 'Activity::index', ['as' => 'activity']);
 });

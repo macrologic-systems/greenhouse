@@ -11,7 +11,7 @@ class OrderItem extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['order_id', 'crop_id', 'quantity', 'price_per_unit'];
+    protected $allowedFields = ['order_id', 'crop_id', 'quantity', 'price_per_unit', 'greenhose_id'];
 
     protected bool $allowEmptyInserts = false;
 
@@ -45,12 +45,12 @@ class OrderItem extends Model
     public function getOrderItemsDetails(int $orderId)
     {
         return $this->select('order_items.*, seedling_trays.tray_quantity, crops.crop_name, crops.variety, seed_batches.supplier')
-                    ->join('seedling_trays', 'seedling_trays.tray_id = order_items.tray_id')
-                    ->join('seed_batches', 'seed_batches.batch_id = seedling_trays.batch_id')
-                    ->join('crops', 'crops.crop_id = seed_batches.crop_id')
-                    ->where('order_items.order_id', $orderId)
-                    ->asArray()
-                    ->findAll();
+            ->join('seedling_trays', 'seedling_trays.tray_id = order_items.tray_id')
+            ->join('seed_batches', 'seed_batches.batch_id = seedling_trays.batch_id')
+            ->join('crops', 'crops.crop_id = seed_batches.crop_id')
+            ->where('order_items.order_id', $orderId)
+            ->asArray()
+            ->findAll();
     }
 
     /**
@@ -59,5 +59,28 @@ class OrderItem extends Model
     public function calculateTotal(int $quantity, float $pricePerUnit): float
     {
         return $quantity * $pricePerUnit;
+    }
+
+    public function getByGreenhouse(int $greenhouseId): array
+    {
+        return $this->select('order_items.*, crops.crop_name, orders.order_date, customers.name as customer_name')
+            ->join('crops',     'crops.crop_id = order_items.crop_id')
+            ->join('orders',    'orders.order_id = order_items.order_id')
+            ->join('customers', 'customers.customer_id = orders.customer_id')
+            ->where('order_items.greenhouse_id', $greenhouseId)
+            ->orderBy('orders.order_date', 'ASC')
+            ->findAll();
+    }
+
+    public function getUnassigned(): array
+    {
+        return $this->select('order_items.*, crops.crop_name, orders.order_date, customers.name as customer_name')
+            ->join('crops',     'crops.crop_id = order_items.crop_id')
+            ->join('orders',    'orders.order_id = order_items.order_id')
+            ->join('customers', 'customers.customer_id = orders.customer_id')
+            ->where('order_items.greenhouse_id', null)
+            ->whereIn('orders.status', ['greenhouse', 'ready', 'completed'])
+            ->orderBy('orders.order_date', 'ASC')
+            ->findAll();
     }
 }

@@ -25,7 +25,7 @@ class Order extends Model
     // Validation
     protected $validationRules = [
         'customer_id' => 'required|numeric',
-        'status' => 'required|in_list[pending,paid,cancelled,completed]',
+        'status' => 'required',
         'total_amount' => 'permit_empty|decimal',
         'created_by' => 'permit_empty|numeric',
     ];

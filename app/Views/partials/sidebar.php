@@ -7,7 +7,7 @@
         </a>
     </div>
     <hr class="horizontal dark mt-0">
-    <div class="collapse navbar-collapse  w-auto h-100" id="sidenav-collapse-main">
+    <div class="collapse navbar-collapse  w-auto" id="sidenav-collapse-main" >
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'dashboard') !== false) ? 'active' : '' ?>" href="<?= route_to('dashboard') ?>">
@@ -49,14 +49,14 @@
                     <span class="nav-link-text ms-1">Purchases</span>
                 </a>
             </li> -->
-            <li class="nav-item">
+            <!-- <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'lpo') !== false) ? 'active' : '' ?>" href="<?= route_to('lpo') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
                         <i class="bi bi-receipt text-dark text-sm opacity-10"></i>
                     </div>
                     <span class="nav-link-text ms-1">LPOs</span>
                 </a>
-            </li>
+            </li> -->
             <li class="nav-item">
                 <a class="nav-link <?= (strpos(current_url(), 'greenhouses') !== false) ? 'active' : '' ?>" href="<?= route_to('greenhouses') ?>">
                     <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">

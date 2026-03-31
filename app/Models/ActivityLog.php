@@ -47,10 +47,10 @@ class ActivityLog extends Model
     public function getActivityDetails(int $logId)
     {
         return $this->select('activity_logs.*, users.name as user_name, users.email as user_email')
-                    ->join('users', 'users.user_id = activity_logs.user_id')
-                    ->where('activity_logs.log_id', $logId)
-                    ->asArray()
-                    ->first();
+            ->join('users', 'users.user_id = activity_logs.user_id')
+            ->where('activity_logs.log_id', $logId)
+            ->asArray()
+            ->first();
     }
 
     /**
@@ -59,10 +59,10 @@ class ActivityLog extends Model
     public function getUserActivityLogs(int $userId, int $limit = 50)
     {
         return $this->where('user_id', $userId)
-                    ->orderBy('timestamp', 'DESC')
-                    ->limit($limit)
-                    ->asArray()
-                    ->findAll();
+            ->orderBy('timestamp', 'DESC')
+            ->limit($limit)
+            ->asArray()
+            ->findAll();
     }
 
     /**
@@ -71,11 +71,11 @@ class ActivityLog extends Model
     public function getRecentActivity(int $limit = 50)
     {
         return $this->select('activity_logs.*, users.name as user_name')
-                    ->join('users', 'users.user_id = activity_logs.user_id')
-                    ->orderBy('activity_logs.timestamp', 'DESC')
-                    ->limit($limit)
-                    ->asArray()
-                    ->findAll();
+            ->join('users', 'users.user_id = activity_logs.user_id')
+            ->orderBy('activity_logs.timestamp', 'DESC')
+            ->limit($limit)
+            ->asArray()
+            ->findAll();
     }
 
     /**
@@ -87,5 +87,39 @@ class ActivityLog extends Model
             'user_id' => $userId,
             'activity' => $activity,
         ]);
+    }
+
+    public function getWithUsers(array $filters = [], int $limit = 50, int $offset = 0): array
+    {
+        $builder = $this->select('activity_logs.*, users.name as user_name')
+            ->join('users', 'users.user_id = activity_logs.user_id', 'left');
+
+        if (!empty($filters['user_id'])) {
+            $builder->where('activity_logs.user_id', $filters['user_id']);
+        }
+        if (!empty($filters['date_from'])) {
+            $builder->where('activity_logs.timestamp >=', $filters['date_from'] . ' 00:00:00');
+        }
+        if (!empty($filters['date_to'])) {
+            $builder->where('activity_logs.timestamp <=', $filters['date_to'] . ' 23:59:59');
+        }
+        if (!empty($filters['search'])) {
+            $builder->like('activity_logs.activity', $filters['search']);
+        }
+
+        return $builder->orderBy('activity_logs.timestamp', 'DESC')
+            ->findAll($limit, $offset);
+    }
+
+    public function countFiltered(array $filters = []): int
+    {
+        $builder = $this->join('users', 'users.user_id = activity_logs.user_id', 'left');
+
+        if (!empty($filters['user_id']))   $builder->where('activity_logs.user_id', $filters['user_id']);
+        if (!empty($filters['date_from'])) $builder->where('activity_logs.timestamp >=', $filters['date_from'] . ' 00:00:00');
+        if (!empty($filters['date_to']))   $builder->where('activity_logs.timestamp <=', $filters['date_to'] . ' 23:59:59');
+        if (!empty($filters['search']))    $builder->like('activity_logs.activity', $filters['search']);
+
+        return $builder->countAllResults();
     }
 }
