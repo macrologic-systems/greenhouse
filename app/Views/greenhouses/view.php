@@ -124,9 +124,9 @@
                                         </td>
                                         <td>
                                             <a href="<?= route_to('greenhouses.crops.unassign', $greenhouse['greenhouse_id'], $item['order_item_id']) ?>"
-                                               class="btn btn-sm btn-outline-danger"
+                                               class="text-danger text-lg"
                                                onclick="return confirm('Remove this crop from the greenhouse?')">
-                                                <i class="fas fa-times"></i>
+                                                <i class="bi bi-x"></i>
                                             </a>
                                         </td>
                                     </tr>

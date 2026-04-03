@@ -44,27 +44,29 @@ class Sowing extends Model
     // Full detail for a single sowing
     public function getWithDetails($sowingId)
     {
-        return $this->select('sowings.*, crops.name as crop_name, trays.tray_code, users.name as sown_by_name')
-                    ->join('crops', 'crops.crop_id = sowings.crop_id')
-                    ->join('trays', 'trays.tray_id = sowings.tray_id')
-                    ->join('users', 'users.user_id = sowings.sown_by', 'left')
-                    ->where('sowings.sowing_id', $sowingId)
-                    ->first();
+        return $this->select('sowings.*, crops.crop_name, trays.tray_code, users.name as sown_by_name')
+            ->join('crops', 'crops.crop_id = sowings.crop_id')
+            ->join('trays', 'trays.tray_id = sowings.tray_id')
+            ->join('users', 'users.user_id = sowings.sown_by', 'left')
+            ->where('sowings.sowing_id', $sowingId)
+            ->first();
     }
 
     // All sowings for a given order item
     public function getByOrderItem($orderItemId)
     {
-        return $this->select('sowings.*, crops.name as crop_name, trays.tray_code')
-                    ->join('crops', 'crops.crop_id = sowings.crop_id')
-                    ->join('trays', 'trays.tray_id = sowings.tray_id')
-                    ->where('sowings.order_item_id', $orderItemId)
-                    ->orderBy('sowings.sown_date', 'ASC')
-                    ->findAll();
+        return $this->select('sowings.*, crops.crop_name, trays.tray_code')
+            ->join('crops', 'crops.crop_id = sowings.crop_id')
+            ->join('trays', 'trays.tray_id = sowings.tray_id')
+            ->where('sowings.order_item_id', $orderItemId)
+            ->orderBy('sowings.sown_date', 'ASC')
+            ->findAll();
     }
 
     // All sowings not yet in a germination batch
-    public function getPendingGermination()
+    
+
+    public function getPendingGermination(): array
     {
         $inBatch = db_connect()
             ->table('germination_batches')
@@ -73,12 +75,14 @@ class Sowing extends Model
 
         $sowingIds = array_column($inBatch, 'sowing_id');
 
-        $builder = $this->select('sowings.*, crops.name as crop_name, trays.tray_code')
-                        ->join('crops', 'crops.crop_id = sowings.crop_id')
-                        ->join('trays', 'trays.tray_id = sowings.tray_id');
+        $builder = $this->select('sowings.*, crops.crop_name as crop_name, trays.tray_code, orders.order_id')
+            ->join('crops',       'crops.crop_id = sowings.crop_id')
+            ->join('trays',       'trays.tray_id = sowings.tray_id')
+            ->join('order_items', 'order_items.order_item_id = sowings.order_item_id')
+            ->join('orders',      'orders.order_id = order_items.order_id');
 
         if (!empty($sowingIds)) {
-            $builder = $builder->whereNotIn('sowings.sowing_id', $sowingIds);
+            $builder->whereNotIn('sowings.sowing_id', $sowingIds);
         }
 
         return $builder->orderBy('sowings.sown_date', 'ASC')->findAll();

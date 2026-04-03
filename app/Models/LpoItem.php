@@ -29,7 +29,7 @@ class LpoItem extends Model
 
     public function getByLpo($lpoId)
     {
-        return $this->select('lpo_items.*, crops.name as crop_name')
+        return $this->select('lpo_items.*, crops.crop_name as crop_name')
             ->join('crops', 'crops.crop_id = lpo_items.crop_id')
             ->where('lpo_id', $lpoId)
             ->findAll();

@@ -38,10 +38,19 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->put('inventory/update/(:num)', 'Inventory::update/$1', ['as' => 'inventory.update']);
     $routes->delete('inventory/delete/(:num)', 'Inventory::delete/$1', ['as' => 'inventory.delete']);
 
+    // Tray Routes
+    $routes->get('trays', 'Trays::index', ['as' => 'trays']);
+    $routes->get('trays/create', 'Trays::create', ['as' => 'trays.create']);
+    $routes->post('trays/store', 'Trays::store', ['as' => 'trays.store']);
+    $routes->get('trays/edit/(:num)', 'Trays::edit/$1', ['as' => 'trays.edit']);
+    $routes->put('trays/update/(:num)', 'Trays::update/$1', ['as' => 'trays.update']);
+    $routes->delete('trays/delete/(:num)', 'Trays::delete/$1', ['as' => 'trays.delete']);
+
     // Orders Routes
     $routes->get('orders', 'Orders::index', ['as' => 'orders']);
     $routes->get('orders/create', 'Orders::create', ['as' => 'orders.create']);
     $routes->post('orders/store', 'Orders::store', ['as' => 'orders.store']);
+    $routes->get('orders/(:num)', 'Orders::show/$1', ['as' => 'orders.show']);
     $routes->get('orders/edit/(:num)', 'Orders::edit/$1', ['as' => 'orders.edit']);
     $routes->put('orders/update/(:num)', 'Orders::update/$1', ['as' => 'orders.update']);
     $routes->delete('orders/delete/(:num)', 'Orders::delete/$1', ['as' => 'orders.delete']);
@@ -51,8 +60,15 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('orders/lpo/(:num)/edit',    'Orders::editLpo/$1',   ['as' => 'orders.lpo.edit']);
     $routes->post('orders/lpo/(:num)/update', 'Orders::updateLpo/$1', ['as' => 'orders.lpo.update']);
 
+    $routes->get('orders/(:num)',               'Orders::show/$1',          ['as' => 'orders.show']);
+    $routes->post('orders/assign-greenhouse',   'Orders::assignGreenhouse', ['as' => 'orders.assign.greenhouse']);
+    $routes->get('sowings/germination/(:num)/exit',  'Sowings::exitChamber/$1',        ['as' => 'sowings.germination.exit']);
+    $routes->post('sowings/germination/(:num)/exit', 'Sowings::processExitChamber/$1', ['as' => 'sowings.germination.process_exit']);
+    $routes->post('sowings/store-from-chamber/(:num)', 'Sowings::storeFromChamber/$1', ['as' => 'sowings.store_from_chamber']);
+
     // Greenhouses Routes
     $routes->get('greenhouses', 'Greenhouses::index', ['as' => 'greenhouses']);
+    $routes->get('greenhouses/germination', 'Greenhouses::germination', ['as' => 'greenhouses.germination']);
     $routes->get('greenhouses/create', 'Greenhouses::create', ['as' => 'greenhouses.create']);
     $routes->post('greenhouses/store', 'Greenhouses::store', ['as' => 'greenhouses.store']);
     $routes->get('greenhouses/crops/(:num)', 'Greenhouses::crops/$1', ['as' => 'greenhouses.crops']);
@@ -64,6 +80,15 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->post('greenhouses/(:num)/crops/assign', 'Greenhouses::assignOrderItem/$1', ['as' => 'greenhouses.crops.assign']);
     $routes->get('greenhouses/(:num)/crops/(:num)/unassign', 'Greenhouses::unassignOrderItem/$1/$2', ['as' => 'greenhouses.crops.unassign']);
     $routes->get('greenhouses/(:num)', 'Greenhouses::show/$1', ['as' => 'greenhouses.show']);
+
+
+    //Germination Routes
+    $routes->get('germination',                        'GerminationChamber::index',        ['as' => 'germination']);
+    $routes->get('germination/batch/(:num)',           'GerminationChamber::show/$1',      ['as' => 'germination.show']);
+    $routes->get('germination/enter/(:num)',           'GerminationChamber::enter/$1',     ['as' => 'germination.enter']);
+    $routes->post('germination/enter/(:num)',          'GerminationChamber::storeEntry/$1', ['as' => 'germination.store_entry']);
+    $routes->get('germination/exit/(:num)',            'GerminationChamber::exit/$1',      ['as' => 'germination.exit']);
+    $routes->post('germination/exit/(:num)',           'GerminationChamber::processExit/$1', ['as' => 'germination.process_exit']);
 
     // Crops Routes
     $routes->get('crops', 'Crops::index', ['as' => 'crops']);

@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Crop;
+use App\Models\Greenhouse;
 use App\Models\Order;
 use App\Models\Customer;
 use App\Models\OrderItem;
@@ -14,6 +15,7 @@ class Orders extends BaseController
     protected $customerModel;
     protected $cropModel;
     protected $orderItemModel;
+    protected $greenhouseModel;
 
     public function __construct()
     {
@@ -21,6 +23,7 @@ class Orders extends BaseController
         $this->customerModel = new Customer();
         $this->cropModel = new Crop();
         $this->orderItemModel = new OrderItem();
+        $this->greenhouseModel = new Greenhouse();
     }
 
     public function index()
@@ -200,6 +203,36 @@ class Orders extends BaseController
         return view('orders/edit', $data);
     }
 
+    public function show($id)
+    {
+        $order = $this->orderModel->find($id);
+        if (!$order) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Order not found");
+        }
+
+        $orderItems = $this->orderItemModel
+            ->select('order_items.*, crops.crop_name, greenhouses.name as greenhouse_name')
+            ->join('crops',       'crops.crop_id = order_items.crop_id')
+            ->join('greenhouses', 'greenhouses.greenhouse_id = order_items.greenhouse_id', 'left')
+            ->where('order_items.order_id', $id)
+            ->findAll();
+
+        $customer = $this->customerModel->find($order['customer_id']);
+
+        $data = [
+            'title'      => 'Order #' . $id,
+            'heading'    => 'Order #' . $id,
+            'breadcrumb' => 'Order Detail',
+            'order'      => $order,
+            'orderItems' => $orderItems,
+            'customer'   => $customer,
+            'trays'       => (new \App\Models\Tray())->findAll(),
+            'greenhouses' => $this->greenhouseModel->findAll(),
+            'statuses'   => Orders::statuses(),
+        ];
+
+        return view('orders/view', $data);
+    }
     public function update($id)
     {
         $order = $this->orderModel->find($id);
@@ -410,5 +443,27 @@ class Orders extends BaseController
 
         log_activity('LPO updated: ID ' . $lpoId . ' for Order ID ' . $lpo['order_id'] . ' by: ' . session('username'));
         return redirect()->to(route_to('orders'))->with('success', 'LPO updated successfully');
+    }
+
+    public function assignGreenhouse()
+    {
+        $orderItemId  = $this->request->getPost('order_item_id');
+        $greenhouseId = $this->request->getPost('greenhouse_id');
+        $redirectTo   = $this->request->getPost('redirect_to') ?? route_to('orders');
+
+        if (!$orderItemId || !$greenhouseId) {
+            return redirect()->back()->with('error', 'Invalid assignment request.');
+        }
+
+        $this->orderItemModel->update($orderItemId, ['greenhouse_id' => $greenhouseId]);
+
+        $orderId = $this->orderItemModel->getOrderId((int) $orderItemId);
+        if ($orderId) {
+            $this->advanceStatus($orderId, 'greenhouse');
+        }
+
+        log_activity("Order item #{$orderItemId} assigned to greenhouse #{$greenhouseId}");
+
+        return redirect()->to($redirectTo)->with('success', 'Crop assigned to greenhouse successfully');
     }
 }

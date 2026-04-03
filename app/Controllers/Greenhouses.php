@@ -260,4 +260,14 @@ class Greenhouses extends BaseController
 
         return redirect()->back()->with('success', 'Crop removed from greenhouse.');
     }
+
+    public function germination()
+    {
+        $data = [
+            'title' => 'Germination',
+            'heading' => 'Germination Management',
+            'breadcrumb' => 'Germination',
+        ];
+        return view('greenhouses/germination', $data);
+    }
 }

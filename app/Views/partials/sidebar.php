@@ -70,6 +70,14 @@
                                 <span class="nav-link-text ms-1">Crops</span>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= (strpos(current_url(), 'trays') !== false) ? 'active' : '' ?>" href="<?= route_to('trays') ?>">
+                                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-inbox-fill text-dark text-lg opacity-10"></i>
+                                </div>
+                                <span class="nav-link-text ms-1">Trays</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </li>
@@ -101,12 +109,19 @@
                         <li class="nav-item">
                             <a class="nav-link <?= (strpos(current_url(), 'orders') !== false) ? 'active' : '' ?>" href="<?= route_to('orders') ?>">
                                 <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                                    <i class="bi bi-cart-check-fill  text-dark text-lg opacity-10"></i>
+                                    <i class="bi bi-cart-check-fill text-dark text-lg opacity-10"></i>
                                 </div>
                                 <span class="nav-link-text ms-1">Orders</span>
                             </a>
                         </li>
-
+                        <li class="nav-item">
+                            <a class="nav-link <?= (strpos(current_url(), 'payments') !== false) ? 'active' : '' ?>" href="<?= route_to('payments') ?>">
+                                <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-cash  text-dark text-lg opacity-10"></i>
+                                </div>
+                                <span class="nav-link-text ms-1">Payments</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </li>

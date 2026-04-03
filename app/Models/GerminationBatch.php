@@ -42,7 +42,7 @@ class GerminationBatch extends Model
     // Batches still inside the chamber (not yet exited)
     public function getActive()
     {
-        return $this->select('germination_batches.*, sowings.seeds_sown, sowings.sown_date, crops.name as crop_name, trays.tray_code, users.name as created_by_name')
+        return $this->select('germination_batches.*, sowings.seeds_sown, sowings.sown_date, crops.crop_name, trays.tray_code, users.name as created_by_name')
                     ->join('sowings', 'sowings.sowing_id = germination_batches.sowing_id')
                     ->join('crops',   'crops.crop_id = sowings.crop_id')
                     ->join('trays',   'trays.tray_id = sowings.tray_id')
@@ -55,7 +55,7 @@ class GerminationBatch extends Model
     // Batches that have exited the chamber
     public function getCompleted()
     {
-        return $this->select('germination_batches.*, sowings.seeds_sown, crops.name as crop_name, trays.tray_code')
+        return $this->select('germination_batches.*, sowings.seeds_sown, crops.crop_name, trays.tray_code')
                     ->join('sowings', 'sowings.sowing_id = germination_batches.sowing_id')
                     ->join('crops',   'crops.crop_id = sowings.crop_id')
                     ->join('trays',   'trays.tray_id = sowings.tray_id')
@@ -67,7 +67,7 @@ class GerminationBatch extends Model
     // Full detail for a single batch
     public function getWithDetails($batchId)
     {
-        return $this->select('germination_batches.*, sowings.seeds_sown, sowings.sown_date, crops.name as crop_name, trays.tray_code, users.name as created_by_name')
+        return $this->select('germination_batches.*, sowings.seeds_sown, sowings.sown_date, crops.crop_name, trays.tray_code, users.name as created_by_name')
                     ->join('sowings', 'sowings.sowing_id = germination_batches.sowing_id')
                     ->join('crops',   'crops.crop_id = sowings.crop_id')
                     ->join('trays',   'trays.tray_id = sowings.tray_id')

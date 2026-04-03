@@ -98,4 +98,14 @@ class Order extends Model
             ->getRowArray();
         return $result['total_amount'] ?? 0;
     }
+
+    public function advanceStatus(int $orderId, string $newStatus)
+    {
+        // $validStatuses = ['pending', 'greenhouse', 'ready', 'completed', 'cancelled'];
+        // if (!in_array($newStatus, $validStatuses)) {
+        //     throw new \InvalidArgumentException("Invalid status: $newStatus");
+        // }
+
+        return $this->update($orderId, ['status' => $newStatus]);
+    }
 }
