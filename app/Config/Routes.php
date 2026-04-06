@@ -22,6 +22,11 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/', 'Dashboard::index');
     $routes->get('dashboard', 'Dashboard::index', ['as' => 'dashboard']);
 
+    // Profile Routes
+    $routes->get('profile', 'Profile::index', ['as' => 'profile']);
+    $routes->post('profile/update', 'Profile::update', ['as' => 'profile.update']);
+    $routes->post('profile/change-password', 'Profile::change_password', ['as' => 'profile.change_password']);
+
     // Customers Routes
     $routes->get('customers', 'Customers::index', ['as' => 'customers']);
     $routes->get('customers/create', 'Customers::create', ['as' => 'customers.create']);

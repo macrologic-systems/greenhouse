@@ -11,7 +11,7 @@ class User extends Model
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['name', 'username', 'email', 'phone', 'role', 'password', 'reset_token', 'reset_token_expiry', 'created_at'];
+    protected $allowedFields = ['name', 'email', 'phone', 'role', 'password', 'username', 'reset_token', 'reset_token_expiry', 'created_at'];
 
     protected bool $allowEmptyInserts = false;
 
